@@ -1,0 +1,23 @@
+job_name: demo-04-oracle-train-fasttext
+jobs_dir: /opt/tb21/jobs
+n_attempts: 1
+n_concurrent_trials: 1
+quiet: false
+
+artifacts:
+  - source: /app/model.bin
+    destination: model.bin
+
+retry:
+  max_retries: 0
+
+environment:
+  type: docker
+
+agents:
+  - name: oracle
+
+datasets:
+  - path: /opt/tb21/datasets/terminal-bench-2-1
+    task_names:
+      - train-fasttext

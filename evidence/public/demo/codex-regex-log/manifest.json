@@ -1,0 +1,96 @@
+{
+  "bundle": "terminal-bench-2.1-public-demo-evidence",
+  "file_count": 12,
+  "files": [
+    {
+      "path": "job/config.json",
+      "sha256": "0ae934835a579234e4197a5ed9fee16f7a23848b15f52b0c633ac54582a16eee",
+      "size_bytes": 521
+    },
+    {
+      "path": "job/lock.json",
+      "sha256": "cc089c39a5a66b7a09d3fcfc6103b0eaeedb76082eaa565c85cf7b3613ea1e36",
+      "size_bytes": 2121
+    },
+    {
+      "path": "job/result.json",
+      "sha256": "4da14194e7657f1684cc1371bbd7cb8377b554507a3eb5c58bed207b0f826571",
+      "size_bytes": 1140
+    },
+    {
+      "path": "redaction.json",
+      "sha256": "cf9e7dc0dccdae7434743ccd63767a91b49e6f40d4db3d730503b34212cbd043",
+      "size_bytes": 998
+    },
+    {
+      "path": "trial/agent/trajectory.public.json",
+      "sha256": "91aa5d0dc18d2e9abef051bdee4c081ff3656d15955389b9c86879b68f11b026",
+      "size_bytes": 11978
+    },
+    {
+      "path": "trial/artifacts/manifest.json",
+      "sha256": "c1db653f487fb773c4f9247162ab3314e7f0584a486914b9874c4b3d6949e42d",
+      "size_bytes": 159
+    },
+    {
+      "path": "trial/config.json",
+      "sha256": "ceb712bcfa383323304ccf1f2e889b5e347f1ebe754f9fe0ecc986db54c0f70c",
+      "size_bytes": 474
+    },
+    {
+      "path": "trial/lock.json",
+      "sha256": "8c6681e3ac3cb1b0a39566abc10cc00ea5b75d6100e3d60fdfc30c9f9a9661ef",
+      "size_bytes": 1025
+    },
+    {
+      "path": "trial/result.json",
+      "sha256": "03c1e4fd1a7976d970d3962bd326e86765c9a02211787a40f939a8a7b86df3c1",
+      "size_bytes": 3805
+    },
+    {
+      "path": "trial/verifier/ctrf.json",
+      "sha256": "9ce7d975ea909770609c245f36baaf219bb45eeb52bcec757a50c19879871dce",
+      "size_bytes": 755
+    },
+    {
+      "path": "trial/verifier/reward.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size_bytes": 2
+    },
+    {
+      "path": "trial/verifier/test-stdout.txt",
+      "sha256": "6aada3c5db778b36d4267dcad8fbefad916f2062a624b39287cee7583d661884",
+      "size_bytes": 1561
+    }
+  ],
+  "result": {
+    "cost_usd": 0.33288700000000004,
+    "n_cache_tokens": 104064,
+    "n_input_tokens": 123365,
+    "n_output_tokens": 6145,
+    "reward": 1.0,
+    "total_steps": 10
+  },
+  "run_role": "single-task-model-demo",
+  "schema_version": 1,
+  "source": {
+    "agent": {
+      "model_info": {
+        "name": "gpt-5.5",
+        "provider": "openai"
+      },
+      "name": "codex",
+      "version": "0.125.0"
+    },
+    "harbor": {
+      "git_commit_hash": "459ff6ec99417589b7f679d14ddf3b3f0ae4f1dc",
+      "is_editable": true,
+      "version": "0.20.0"
+    },
+    "job_name": "demo-03-codex-regex-log",
+    "task_checksum": "31dc6115c061b96539a5287090ce41a7a89d3201c291b9b843bd70e416f35c39",
+    "task_name": "terminal-bench/regex-log",
+    "trial_name": "regex-log__6wyr9Qy"
+  },
+  "total_size_bytes": 24539
+}

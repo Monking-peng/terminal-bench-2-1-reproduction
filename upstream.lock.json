@@ -1,0 +1,49 @@
+{
+  "captured_at": "2026-07-24T00:00:00+08:00",
+  "harbor": {
+    "repository": "https://github.com/harbor-framework/harbor.git",
+    "release": "0.20.0",
+    "tag": "v0.20.0",
+    "tag_object": "f75477f2ad0b04fad199b0cb80689cc23a06c72d",
+    "commit": "459ff6ec99417589b7f679d14ddf3b3f0ae4f1dc",
+    "pypi_sdist_sha256": "e2e5e88f772690fd121553ca34fd5d6dd6b4aaa51c8fae635abc84b112303112"
+  },
+  "terminal_bench_2_1": {
+    "repository": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+    "commit": "5c8eadf1f393183288fa08b8f73ca9a469cc5e00",
+    "harbor_dataset": "terminal-bench/terminal-bench-2-1",
+    "harbor_dataset_ref": "sha256:7d7bdc1cbedad549fc1140404bd4dc45e5fd0ea7c4186773687d177ad3a0699a",
+    "task_count": 89,
+    "official_leaderboard_config_sha256_raw_git_blob": "db01c757d028a5a1fd3fe5ee5640fe843742ebdc5f3b3e68bb9978cc7d2cf5d7",
+    "registry_resolution_sha256": "ebf2bc2e0fe6a9b90ed4aeb352cccb2e73bed6c8a5b2e8c167f1bbbc35f54258",
+    "runtime_task_manifest_sha256": "25f3a7d57594e1e152c864f087fc87098ac93ad6cd6a7f3093c1a3004bbc457b",
+    "runtime_task_manifest_csv_sha256": "2cd4950ce6c15d9e67c7356edc46949f5c9521a4fe90469bc4aa85e6d866d3b2"
+  },
+  "agent_version_provenance": {
+    "codex": {
+      "version": "0.125.0",
+      "source_path": "configs/leaderboard.yaml",
+      "source_sha256_raw_git_blob": "db01c757d028a5a1fd3fe5ee5640fe843742ebdc5f3b3e68bb9978cc7d2cf5d7",
+      "source_commit": "5c8eadf1f393183288fa08b8f73ca9a469cc5e00"
+    },
+    "claude_code": {
+      "version": "2.1.123",
+      "source_path": "configs/leaderboard.yaml",
+      "source_sha256_raw_git_blob": "db01c757d028a5a1fd3fe5ee5640fe843742ebdc5f3b3e68bb9978cc7d2cf5d7",
+      "source_commit": "5c8eadf1f393183288fa08b8f73ca9a469cc5e00"
+    },
+    "gemini_cli": {
+      "version": "0.40.0",
+      "source_path": "configs/leaderboard.gemini-3-1.yaml",
+      "source_sha256_raw_git_blob": "126d347642d7b066cd9ad7df695ce15ff97dc50105cd619c5c8773cc28bfd428",
+      "source_commit": "5c8eadf1f393183288fa08b8f73ca9a469cc5e00"
+    }
+  },
+  "observed_environment_images": {
+    "train-fasttext": {
+      "declared_tag": "alexgshaw/train-fasttext:20251031",
+      "resolved_digest": "sha256:3c77da9617e7fa577de04aef73fb1ac3114be32d7ffef72609c83929d842b157",
+      "platform": "linux/amd64"
+    }
+  }
+}

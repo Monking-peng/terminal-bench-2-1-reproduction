@@ -1,0 +1,37 @@
+{
+  "artifact_kind": "derived-public-evidence",
+  "excluded_private_inputs": [
+    "native agent log",
+    "private agent session records"
+  ],
+  "policy": "allow-list copy with deterministic trajectory redaction",
+  "schema_version": 1,
+  "trajectory": {
+    "original_step_count": 10,
+    "preserved_data_classes": [
+      "benchmark task",
+      "agent messages and actions",
+      "tool arguments and observations",
+      "token and cost metrics",
+      "original step numbering"
+    ],
+    "public_step_count": 8,
+    "removed_data_classes": [
+      "private runtime instructions and context",
+      "top-level private run identifier",
+      "provider and tool invocation identifiers",
+      "per-step provider metadata"
+    ],
+    "removed_steps": [
+      {
+        "original_step_id": 1,
+        "reason": "private runtime instructions"
+      },
+      {
+        "original_step_id": 2,
+        "reason": "private runtime context"
+      }
+    ],
+    "source_schema_version": "ATIF-v1.7"
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "format": "harbor-v0.20.0-all-extras-keyless-validation-v1",
+  "scope": "locked distributions, import/API surface, Harbor factory wiring, and CLI config construction only",
+  "not_verified": [
+    "credential preflight",
+    "cloud API connectivity",
+    "billable cloud environment lifecycle",
+    "real trial on each cloud backend"
+  ],
+  "upstream": {
+    "commit": "459ff6ec99417589b7f679d14ddf3b3f0ae4f1dc",
+    "uv_lock_sha256": "3a2a76d7d000544dfebc91f566187750eee5a452e27899b27e4905cfa6691388",
+    "all_extras_semantics": "uv --all-extras installs all 25 declared extras, including huggingface and the private-early-access skypilot extra"
+  },
+  "distributions": {
+    "datasets": {
+      "expected_version": "4.5.0",
+      "observed_version": "4.5.0",
+      "match": true
+    },
+    "cua-train": {
+      "expected_version": "0.1.1",
+      "observed_version": "0.1.1",
+      "match": true
+    },
+    "claude-agent-sdk": {
+      "expected_version": "0.1.20",
+      "observed_version": "0.1.20",
+      "match": true
+    },
+    "harbor-langsmith": {
+      "expected_version": "0.3.0",
+      "observed_version": "0.3.0",
+      "match": true
+    },
+    "langsmith": {
+      "expected_version": "0.8.8",
+      "observed_version": "0.8.8",
+      "match": true
+    },
+    "e2b": {
+      "expected_version": "2.25.0",
+      "observed_version": "2.25.0",
+      "match": true
+    },
+    "dockerfile-parse": {
+      "expected_version": "2.0.1",
+      "observed_version": "2.0.1",
+      "match": true
+    },
+    "daytona": {
+      "expected_version": "0.192.0",
+      "observed_version": "0.192.0",
+      "match": true
+    },
+    "islo": {
+      "expected_version": "0.3.3",
+      "observed_version": "0.3.3",
+      "match": true
+    },
+    "modal": {
+      "expected_version": "1.5.1",
+      "observed_version": "1.5.1",
+      "match": true
+    },
+    "runloop-api-client": {
+      "expected_version": "1.23.2",
+      "observed_version": "1.23.2",
+      "match": true
+    },
+    "tensorlake": {
+      "expected_version": "0.5.46",
+      "observed_version": "0.5.46",
+      "match": true
+    },
+    "kubernetes": {
+      "expected_version": "35.0.0",
+      "observed_version": "35.0.0",
+      "match": true
+    },
+    "boto3": {
+      "expected_version": "1.41.5",
+      "observed_version": "1.41.5",
+      "match": true
+    },
+    "novita-sandbox": {
+      "expected_version": "2.0.6",
+      "observed_version": "2.0.6",
+      "match": true
+    },
+    "cwsandbox": {
+      "expected_version": "0.23.3",
+      "observed_version": "0.23.3",
+      "match": true
+    },
+    "wandb": {
+      "expected_version": "0.27.0",
+      "observed_version": "0.27.0",
+      "match": true
+    },
+    "use-computer": {
+      "expected_version": "0.0.41",
+      "observed_version": "0.0.41",
+      "match": true
+    },
+    "blaxel": {
+      "expected_version": "0.2.56",
+      "observed_version": "0.2.56",
+      "match": true
+    },
+    "opensandbox": {
+      "expected_version": "0.1.12",
+      "observed_version": "0.1.12",
+      "match": true
+    },
+    "beam-client": {
+      "expected_version": "0.2.197",
+      "observed_version": "0.2.197",
+      "match": true
+    },
+    "skypilot-nightly": {
+      "expected_version": "1.0.0.dev20250515",
+      "observed_version": "1.0.0.dev20250515",
+      "match": true
+    },
+    "openai": {
+      "expected_version": "2.24.0",
+      "observed_version": "2.24.0",
+      "match": true
+    },
+    "anthropic": {
+      "expected_version": "0.109.1",
+      "observed_version": "0.109.1",
+      "match": true
+    },
+    "google-genai": {
+      "expected_version": "2.8.0",
+      "observed_version": "2.8.0",
+      "match": true
+    },
+    "tinker": {
+      "expected_version": "0.14.0",
+      "observed_version": "0.14.0",
+      "match": true
+    },
+    "tinker-cookbook": {
+      "expected_version": "0.1.0",
+      "observed_version": "0.1.0",
+      "match": true
+    },
+    "transformers": {
+      "expected_version": "5.5.3",
+      "observed_version": "5.5.3",
+      "match": true
+    },
+    "dspy": {
+      "expected_version": "3.2.1",
+      "observed_version": "3.2.1",
+      "match": true
+    }
+  },
+  "imports": {
+    "datasets": {
+      "module": "datasets",
+      "ok": true,
+      "private_early_access": false
+    },
+    "cua-train": {
+      "module": "cua_train",
+      "ok": true,
+      "private_early_access": false
+    },
+    "claude-agent-sdk": {
+      "module": "claude_agent_sdk",
+      "ok": true,
+      "private_early_access": false
+    },
+    "harbor-langsmith": {
+      "module": "harbor_langsmith",
+      "ok": true,
+      "private_early_access": false
+    },
+    "langsmith": {
+      "module": "langsmith.sandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "e2b": {
+      "module": "e2b",
+      "ok": true,
+      "private_early_access": false
+    },
+    "dockerfile-parse": {
+      "module": "dockerfile_parse",
+      "ok": true,
+      "private_early_access": false
+    },
+    "daytona": {
+      "module": "daytona",
+      "ok": true,
+      "private_early_access": false
+    },
+    "islo": {
+      "module": "islo",
+      "ok": true,
+      "private_early_access": false
+    },
+    "modal": {
+      "module": "modal",
+      "ok": true,
+      "private_early_access": false
+    },
+    "runloop-api-client": {
+      "module": "runloop_api_client",
+      "ok": true,
+      "private_early_access": false
+    },
+    "tensorlake": {
+      "module": "tensorlake.sandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "kubernetes": {
+      "module": "kubernetes",
+      "ok": true,
+      "private_early_access": false
+    },
+    "boto3": {
+      "module": "boto3",
+      "ok": true,
+      "private_early_access": false
+    },
+    "novita-sandbox": {
+      "module": "novita_sandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "cwsandbox": {
+      "module": "cwsandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "wandb": {
+      "module": "wandb.sandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "use-computer": {
+      "module": "use_computer",
+      "ok": true,
+      "private_early_access": false
+    },
+    "blaxel": {
+      "module": "blaxel.core",
+      "ok": true,
+      "private_early_access": false
+    },
+    "opensandbox": {
+      "module": "opensandbox",
+      "ok": true,
+      "private_early_access": false
+    },
+    "beam-client": {
+      "module": "beam",
+      "ok": true,
+      "private_early_access": false
+    },
+    "skypilot-nightly": {
+      "module": "sky.sandbox",
+      "ok": false,
+      "private_early_access": true,
+      "error": "ModuleNotFoundError: No module named 'sky.sandbox'"
+    },
+    "openai": {
+      "module": "openai",
+      "ok": true,
+      "private_early_access": false
+    },
+    "anthropic": {
+      "module": "anthropic",
+      "ok": true,
+      "private_early_access": false
+    },
+    "google-genai": {
+      "module": "google.genai",
+      "ok": true,
+      "private_early_access": false
+    },
+    "tinker": {
+      "module": "tinker",
+      "ok": true,
+      "private_early_access": false
+    },
+    "tinker-cookbook": {
+      "module": "tinker_cookbook",
+      "ok": true,
+      "private_early_access": false
+    },
+    "transformers": {
+      "module": "transformers",
+      "ok": true,
+      "private_early_access": false
+    },
+    "dspy": {
+      "module": "dspy",
+      "ok": true,
+      "private_early_access": false
+    }
+  },
+  "exact_api_checks": {
+    "cua_train.TrainClient": {
+      "ok": true
+    },
+    "opensandbox public symbols": {
+      "ok": true
+    },
+    "beam SDK": {
+      "ok": true
+    },
+    "computer-1 providers": {
+      "ok": true
+    },
+    "dspy RLM": {
+      "ok": true
+    },
+    "Tinker LLM": {
+      "ok": true
+    }
+  },
+  "agent_factory_checks": {
+    "computer-1": {
+      "ok": true,
+      "class": "harbor.agents.computer_1.computer_1.Computer1"
+    },
+    "dspy-rlm": {
+      "ok": true,
+      "class": "harbor.agents.dspy_rlm.DspyRlmAgent"
+    }
+  },
+  "environment_factory_checks": {
+    "apple-container": {
+      "ok": true,
+      "module": "harbor.environments.apple_container",
+      "class": "AppleContainerEnvironment",
+      "pip_extra": null,
+      "private_early_access": false
+    },
+    "docker": {
+      "ok": true,
+      "module": "harbor.environments.docker.docker",
+      "class": "DockerEnvironment",
+      "pip_extra": null,
+      "private_early_access": false
+    },
+    "daytona": {
+      "ok": true,
+      "module": "harbor.environments.daytona",
+      "class": "DaytonaEnvironment",
+      "pip_extra": "daytona",
+      "private_early_access": false
+    },
+    "e2b": {
+      "ok": true,
+      "module": "harbor.environments.e2b",
+      "class": "E2BEnvironment",
+      "pip_extra": "e2b",
+      "private_early_access": false
+    },
+    "gke": {
+      "ok": true,
+      "module": "harbor.environments.gke",
+      "class": "GKEEnvironment",
+      "pip_extra": "gke",
+      "private_early_access": false
+    },
+    "ack": {
+      "ok": true,
+      "module": "harbor.environments.ack",
+      "class": "ACKEnvironment",
+      "pip_extra": null,
+      "private_early_access": false
+    },
+    "ec2": {
+      "ok": true,
+      "module": "harbor.environments.ec2",
+      "class": "EC2Environment",
+      "pip_extra": "ec2",
+      "private_early_access": false
+    },
+    "openshift": {
+      "ok": true,
+      "module": "harbor.environments.openshift",
+      "class": "OpenshiftEnvironment",
+      "pip_extra": null,
+      "private_early_access": false
+    },
+    "islo": {
+      "ok": true,
+      "module": "harbor.environments.islo",
+      "class": "IsloEnvironment",
+      "pip_extra": "islo",
+      "private_early_access": false
+    },
+    "modal": {
+      "ok": true,
+      "module": "harbor.environments.modal",
+      "class": "ModalEnvironment",
+      "pip_extra": "modal",
+      "private_early_access": false
+    },
+    "runloop": {
+      "ok": true,
+      "module": "harbor.environments.runloop",
+      "class": "RunloopEnvironment",
+      "pip_extra": "runloop",
+      "private_early_access": false
+    },
+    "langsmith": {
+      "ok": true,
+      "module": "harbor.environments.langsmith",
+      "class": "LangSmithEnvironment",
+      "pip_extra": "langsmith",
+      "private_early_access": false
+    },
+    "novita": {
+      "ok": true,
+      "module": "harbor.environments.novita",
+      "class": "NovitaEnvironment",
+      "pip_extra": "novita",
+      "private_early_access": false
+    },
+    "singularity": {
+      "ok": true,
+      "module": "harbor.environments.singularity",
+      "class": "SingularityEnvironment",
+      "pip_extra": null,
+      "private_early_access": false
+    },
+    "tensorlake": {
+      "ok": true,
+      "module": "harbor.environments.tensorlake",
+      "class": "TensorLakeEnvironment",
+      "pip_extra": "tensorlake",
+      "private_early_access": false
+    },
+    "cwsandbox": {
+      "ok": true,
+      "module": "harbor.environments.cwsandbox",
+      "class": "CWSandboxEnvironment",
+      "pip_extra": "cwsandbox",
+      "private_early_access": false
+    },
+    "wandb": {
+      "ok": true,
+      "module": "harbor.environments.wandb",
+      "class": "WandbEnvironment",
+      "pip_extra": "wandb",
+      "private_early_access": false
+    },
+    "use-computer": {
+      "ok": true,
+      "module": "harbor.environments.use_computer",
+      "class": "UseComputerEnvironment",
+      "pip_extra": "use-computer",
+      "private_early_access": false
+    },
+    "cua-cloud": {
+      "ok": true,
+      "module": "harbor.environments.cua_cloud",
+      "class": "CuaCloudEnvironment",
+      "pip_extra": "cua",
+      "private_early_access": false
+    },
+    "blaxel": {
+      "ok": true,
+      "module": "harbor.environments.blaxel",
+      "class": "BlaxelEnvironment",
+      "pip_extra": "blaxel",
+      "private_early_access": false
+    },
+    "opensandbox": {
+      "ok": true,
+      "module": "harbor.environments.opensandbox",
+      "class": "OpenSandboxEnvironment",
+      "pip_extra": "opensandbox",
+      "private_early_access": false
+    },
+    "beam": {
+      "ok": true,
+      "module": "harbor.environments.beam",
+      "class": "BeamEnvironment",
+      "pip_extra": "beam",
+      "private_early_access": false
+    },
+    "skypilot": {
+      "ok": false,
+      "module": "harbor.environments.skypilot",
+      "pip_extra": "skypilot",
+      "private_early_access": true,
+      "error": "RuntimeError: optional SDK flags false: ['_HAS_SKYPILOT']"
+    }
+  },
+  "cli_environment_checks": {
+    "ack": {
+      "ok": true,
+      "selected_environment": "ack",
+      "returncode": 0
+    },
+    "apple-container": {
+      "ok": true,
+      "selected_environment": "apple-container",
+      "returncode": 0
+    },
+    "beam": {
+      "ok": true,
+      "selected_environment": "beam",
+      "returncode": 0
+    },
+    "blaxel": {
+      "ok": true,
+      "selected_environment": "blaxel",
+      "returncode": 0
+    },
+    "cua-cloud": {
+      "ok": true,
+      "selected_environment": "cua-cloud",
+      "returncode": 0
+    },
+    "cwsandbox": {
+      "ok": true,
+      "selected_environment": "cwsandbox",
+      "returncode": 0
+    },
+    "daytona": {
+      "ok": true,
+      "selected_environment": "daytona",
+      "returncode": 0
+    },
+    "docker": {
+      "ok": true,
+      "selected_environment": "docker",
+      "returncode": 0
+    },
+    "e2b": {
+      "ok": true,
+      "selected_environment": "e2b",
+      "returncode": 0
+    },
+    "ec2": {
+      "ok": true,
+      "selected_environment": "ec2",
+      "returncode": 0
+    },
+    "gke": {
+      "ok": true,
+      "selected_environment": "gke",
+      "returncode": 0
+    },
+    "islo": {
+      "ok": true,
+      "selected_environment": "islo",
+      "returncode": 0
+    },
+    "langsmith": {
+      "ok": true,
+      "selected_environment": "langsmith",
+      "returncode": 0
+    },
+    "modal": {
+      "ok": true,
+      "selected_environment": "modal",
+      "returncode": 0
+    },
+    "novita": {
+      "ok": true,
+      "selected_environment": "novita",
+      "returncode": 0
+    },
+    "opensandbox": {
+      "ok": true,
+      "selected_environment": "opensandbox",
+      "returncode": 0
+    },
+    "openshift": {
+      "ok": true,
+      "selected_environment": "openshift",
+      "returncode": 0
+    },
+    "runloop": {
+      "ok": true,
+      "selected_environment": "runloop",
+      "returncode": 0
+    },
+    "singularity": {
+      "ok": true,
+      "selected_environment": "singularity",
+      "returncode": 0
+    },
+    "skypilot": {
+      "ok": true,
+      "selected_environment": "skypilot",
+      "returncode": 0
+    },
+    "tensorlake": {
+      "ok": true,
+      "selected_environment": "tensorlake",
+      "returncode": 0
+    },
+    "use-computer": {
+      "ok": true,
+      "selected_environment": "use-computer",
+      "returncode": 0
+    },
+    "wandb": {
+      "ok": true,
+      "selected_environment": "wandb",
+      "returncode": 0
+    }
+  },
+  "cli_agent_checks": {
+    "computer-1": {
+      "ok": true,
+      "returncode": 0
+    },
+    "dspy-rlm": {
+      "ok": true,
+      "returncode": 0
+    }
+  },
+  "adapter_review_help": {
+    "ok": true
+  },
+  "pip_check": {
+    "returncode": 1,
+    "output": "Using Python 3.12.11 environment at: /opt/tb21/venvs/harbor-v0.20.0\nChecked 263 packages in 2ms\nFound 1 incompatibility\nThe package `tensorlake` requires `websockets>=13.0,<14.0`, but `15.0.1` is installed",
+    "upstream_override_only": true,
+    "note": "Harbor intentionally overrides websockets>=15 even though tensorlake 0.5.46 declares websockets<14."
+  },
+  "private_early_access_boundary": {
+    "skypilot": "Upstream marks the Sandbox SDK private early access and excludes it from the cloud/all aggregate extras. Distribution installation does not prove that sky.sandbox is available."
+  },
+  "unexpected_failures": [],
+  "overall": "pass"
+}

@@ -1,0 +1,19 @@
+job_name: tb21-lab-negative-control
+jobs_dir: jobs
+n_concurrent_trials: 1
+n_attempts: 1
+quiet: false
+
+retry:
+  max_retries: 0
+
+environment:
+  type: docker
+
+agents:
+  - name: nop
+
+datasets:
+  - path: datasets/synthetic-terminal-bench
+    task_names:
+      - tb21-lab/pipeline-smoke

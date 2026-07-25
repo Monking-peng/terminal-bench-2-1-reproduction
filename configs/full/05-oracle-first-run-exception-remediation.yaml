@@ -1,0 +1,24 @@
+job_name: full-oracle-89-remediation
+jobs_dir: /opt/tb21/jobs
+n_attempts: 1
+n_concurrent_trials: 1
+quiet: false
+
+# Safety template only. The standard entrypoint never runs this file directly.
+# tools/build_remediation_config.py fills a separate temporary config only after
+# validating one sealed, exported Oracle control and its strict report.
+retry:
+  max_retries: 0
+
+environment:
+  type: docker
+
+agents:
+  - name: oracle
+
+datasets:
+  - path: /opt/tb21/datasets/terminal-bench-2-1
+    # Truthy no-match sentinel: Harbor rejects this template instead of
+    # treating an empty list as "no filter" and selecting all 89 tasks.
+    task_names:
+      - __GENERATED_ONLY_DO_NOT_RUN__

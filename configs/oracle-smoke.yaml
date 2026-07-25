@@ -1,0 +1,17 @@
+job_name: tb21-lab-oracle-smoke
+jobs_dir: jobs
+n_concurrent_trials: 1
+n_attempts: 1
+quiet: false
+
+retry:
+  max_retries: 0
+
+environment:
+  type: docker
+
+agents:
+  - name: oracle
+
+datasets:
+  - path: datasets/synthetic-terminal-bench

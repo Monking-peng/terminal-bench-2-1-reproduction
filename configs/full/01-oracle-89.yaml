@@ -1,0 +1,17 @@
+job_name: full-oracle-89
+jobs_dir: /opt/tb21/jobs
+n_attempts: 1
+n_concurrent_trials: 1
+quiet: false
+
+retry:
+  max_retries: 3
+
+environment:
+  type: docker
+
+agents:
+  - name: oracle
+
+datasets:
+  - path: /opt/tb21/datasets/terminal-bench-2-1

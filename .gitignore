@@ -1,0 +1,21 @@
+.env
+.venv/
+.cache/
+design-system/
+jobs/
+release-assets/
+runs/
+__pycache__/
+*.pyc
+*.log
+
+# Only the reviewed extras report is public. Live/private reports are rebuilt
+# from local evidence and must not enter a future clean commit.
+reports/generated/*
+!reports/generated/harbor-extras-validation.json
+!reports/generated/harbor-extras-validation.md
+
+# This source-checkout inventory may carry a host-specific development path.
+# The portable runtime inventory is tracked instead.
+manifests/terminal-bench-2-1-tasks.json
+manifests/terminal-bench-2-1-tasks.csv

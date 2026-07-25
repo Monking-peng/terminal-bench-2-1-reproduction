@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-07-25",
+  "release_status": "pre-release",
+  "claim": "Terminal-Bench 2.1 evaluation stack, an 89-task Oracle control, and targeted remediation were reproduced locally; the Nop control stopped at 13/89, so no complete control matrix or official leaderboard score is claimed.",
+  "dataset": {
+    "name": "terminal-bench/terminal-bench-2-1",
+    "task_count": 89,
+    "reference": "sha256:7d7bdc1cbedad549fc1140404bd4dc45e5fd0ea7c4186773687d177ad3a0699a"
+  },
+  "runtime": {
+    "harbor_version": "0.20.0",
+    "harbor_commit": "459ff6ec99417589b7f679d14ddf3b3f0ae4f1dc",
+    "terminal_bench_commit": "5c8eadf1f393183288fa08b8f73ca9a469cc5e00"
+  },
+  "critical_demo": {
+    "task": "regex-log",
+    "oracle_reward": 1,
+    "nop_reward": 0,
+    "agent_reward": 1,
+    "agent": "Codex 0.125.0",
+    "model": "openai/gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "duration_seconds": 307.768,
+    "input_tokens": 123365,
+    "cached_input_tokens": 104064,
+    "output_tokens": 6145,
+    "estimated_cost_usd": 0.332887,
+    "trajectory_schema": "ATIF 1.7",
+    "trajectory_steps": 10,
+    "public_trajectory_steps": 8
+  },
+  "artifact_demo": {
+    "task": "train-fasttext",
+    "oracle_reward": 1,
+    "artifact_bytes": 106785163,
+    "artifact_sha256": "0110122f15532848b51230609b070a177ed4065b4d53bd496e592bf80cc3013f"
+  },
+  "full_controls": {
+    "status": "timeboxed-partial",
+    "status_label": "Oracle 89/89 已真实封存：79 个 Reward=1、5 个 Reward=0、5 个未评分异常；remediation 5/5 已终态：3 个恢复、2 个再次超时；Nop 截止时仅完成 13/89，13 个均为 Reward=0，其余 76 个未终态。推定 89/89 全为 0 只是未实测情景，不是正式分数。",
+    "oracle_expected_trials": 89,
+    "nop_expected_trials": 89,
+    "final_results": {
+      "oracle": {
+        "job_name": "full-oracle-89-20260724-183259",
+        "terminal_trials": 89,
+        "completed_scored": 84,
+        "completed_unscored": 0,
+        "errored": 5,
+        "reward_one": 79,
+        "reward_zero": 5,
+        "other_scored_rewards": 0,
+        "exceptions": 5,
+        "exception_kinds": {
+          "RuntimeError": 3,
+          "VerifierTimeoutError": 2
+        },
+        "evidence_state": "locally-sealed"
+      },
+      "nop": {
+        "job_name": "full-nop-89-20260725-113039",
+        "terminal_trials": 13,
+        "nonterminal_trials": 76,
+        "completed_scored": 13,
+        "completed_unscored": 0,
+        "errored": 0,
+        "reward_one": 0,
+        "reward_zero": 13,
+        "other_scored_rewards": 0,
+        "exceptions": 0,
+        "evidence_state": "timeboxed-observation"
+      }
+    },
+    "timeboxed_projection": {
+      "observed_nop_trials": 13,
+      "unobserved_nop_trials": 76,
+      "projected_reward_zero": 89,
+      "measured": false,
+      "benchmark_score": false,
+      "statement": "若剩余 76 题延续当前 13 题的结果，Nop 将是 89/89 Reward=0；该数字是推定情景，不是实测或正式分数。"
+    }
+  },
+  "remediation": {
+    "job_name": "full-oracle-89-remediation-20260725-102354",
+    "targeted_cases": 5,
+    "resolved_cases": 3,
+    "unresolved_cases": 2,
+    "reward_one": 3,
+    "reward_zero": 0,
+    "exceptions": 2,
+    "evidence_state": "locally-sealed-non-replacement"
+  }
+}

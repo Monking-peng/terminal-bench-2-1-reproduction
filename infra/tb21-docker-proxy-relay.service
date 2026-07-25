@@ -1,0 +1,14 @@
+[Unit]
+Description=TB2.1 Docker bridge proxy relay
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP4-LISTEN:7898,bind=172.17.0.1,reuseaddr,fork TCP4:127.0.0.1:7897
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

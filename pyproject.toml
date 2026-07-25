@@ -1,0 +1,17 @@
+[project]
+name = "terminal-bench-2-1-reproduction-lab"
+version = "1.0.0"
+description = "A pinned, auditable reproduction of the Terminal-Bench 2.1 evaluation stack."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "harbor==0.20.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

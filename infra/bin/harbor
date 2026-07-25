@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+exec /opt/tb21/venvs/harbor-v0.20.0/bin/harbor "$@"
+

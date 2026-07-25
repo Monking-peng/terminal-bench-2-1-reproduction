@@ -1,0 +1,60 @@
+{
+  "artifact_demo": {
+    "agent": "oracle",
+    "artifact": {
+      "distributed": false,
+      "name": "model.bin",
+      "sha256": "0110122f15532848b51230609b070a177ed4065b4d53bd496e592bf80cc3013f",
+      "size_bytes": 106785163
+    },
+    "duration_seconds": 241.438,
+    "exception": null,
+    "reward": 1.0,
+    "source_file_sha256": {
+      "artifacts/manifest.json": "ed8f6fceae62578a571cd774795751a2505565470cc0da1dee8edbdb2c98a547",
+      "lock.json": "978ea24fb4188511df7f1d8f621bf36db4e4d43c0917b93cc6bd592fd20e73d6",
+      "result.json": "f0256b9dd04c6c35af41d123f2a905864181ffa86d5bf6c45f3473467c9c7db0",
+      "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "task": "train-fasttext",
+    "task_checksum": "f521c0d2f312c54d2ba22574c94cfe2e646969cc744974ab9faf68aead2bc1b2",
+    "task_package_digest": "sha256:460fc0818971ec83545a76805267b65459128fad52e68c26a199a0d74022badb"
+  },
+  "artifact_kind": "public-fact-attestation",
+  "controls": {
+    "nop": {
+      "agent": "nop",
+      "duration_seconds": 123.672,
+      "exception": null,
+      "reward": 0.0,
+      "source_file_sha256": {
+        "lock.json": "d9bb66efebdcbdeffb355aebfd491a1f23a89bb49ed8804f04864a40da63f04d",
+        "result.json": "08e302a93cf407626a685ff30ea62961c6bc2c8d7149f456a78a26e9273aaf25",
+        "verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "task": "regex-log",
+      "task_checksum": "31dc6115c061b96539a5287090ce41a7a89d3201c291b9b843bd70e416f35c39",
+      "task_package_digest": "sha256:802c16cfd132e6c457529cb864be5a757c1b23b6cadc57f2d01983cb0110292a"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "duration_seconds": 119.504,
+      "exception": null,
+      "reward": 1.0,
+      "source_file_sha256": {
+        "lock.json": "edd17bbaf0e9333c5c78a7b1948e3cae882d09265dba8d5b4b71a95feb7a23aa",
+        "result.json": "c187b8197b57e38e9e44bae98ecd8956dac86a41352fbabe5d1727e2f3da35f4",
+        "verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "task": "regex-log",
+      "task_checksum": "31dc6115c061b96539a5287090ce41a7a89d3201c291b9b843bd70e416f35c39",
+      "task_package_digest": "sha256:802c16cfd132e6c457529cb864be5a757c1b23b6cadc57f2d01983cb0110292a"
+    }
+  },
+  "purpose": "bind public demo claims to sealed local results without redistributing official task data, raw sessions, or model binaries",
+  "schema_version": 1,
+  "source_binding": {
+    "dataset_ref": "sha256:7d7bdc1cbedad549fc1140404bd4dc45e5fd0ea7c4186773687d177ad3a0699a",
+    "runtime_manifest_sha256": "25f3a7d57594e1e152c864f087fc87098ac93ad6cd6a7f3093c1a3004bbc457b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "/opt/tb21/datasets/terminal-bench-2-1/regex-log",
+        "source": "terminal-bench-2-1"
+    },
+    "trial_name": "regex-log__6wyr9Qy",
+    "trials_dir": "/opt/tb21/jobs/demo-03-codex-regex-log",
+    "agent": {
+        "name": "codex",
+        "model_name": "openai/gpt-5.5",
+        "kwargs": {
+            "reasoning_effort": "xhigh",
+            "version": "0.125.0"
+        }
+    },
+    "job_id": "7dce6f19-3912-4358-81e5-b83f53cd23ad"
+}

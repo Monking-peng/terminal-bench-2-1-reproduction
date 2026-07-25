@@ -1,0 +1,21 @@
+job_name: full-codex-89x5-local
+jobs_dir: /opt/tb21/jobs
+n_attempts: 5
+n_concurrent_trials: 1
+quiet: false
+
+retry:
+  max_retries: 3
+
+environment:
+  type: docker
+
+agents:
+  - name: codex
+    model_name: openai/gpt-5.5
+    kwargs:
+      reasoning_effort: xhigh
+      version: "0.125.0"
+
+datasets:
+  - path: /opt/tb21/datasets/terminal-bench-2-1

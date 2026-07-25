@@ -1,0 +1,4 @@
+Agents turn observations into actions.
+Reliable evaluations need isolated environments.
+Useful benchmarks preserve trajectories, rewards, and timing.
+Actions should change the computer state, not merely describe it.
