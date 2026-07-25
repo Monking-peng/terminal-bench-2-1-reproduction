@@ -8,7 +8,7 @@
 13/89 的 Nop 负对照。**Nop 尚未完成全部 89 题，真实模型的官方规模实验也没有执行，
 因此这不是全量排行榜复现或正式分数。**
 
-最终公开后，面试官可从计划中的
+面试官可直接从
 [GitHub Pages 一页案例](https://monking-peng.github.io/terminal-bench-2-1-reproduction/)
 进入；源码、报告和证据仍以本仓库为唯一事实源。阅读路径与可直接发送的话术见
 [`docs/interviewer-delivery.md`](docs/interviewer-delivery.md)。
@@ -140,9 +140,13 @@ Oracle 首轮和 remediation 已完成严格审计，Nop 仍是 13/89 的限时�
 ```powershell
 Set-Location (git rev-parse --show-toplevel)
 py -3 -m unittest discover -s tests -p "test_*.py"
-py -3 tools\finalize_public_release.py --check
-py -3 tools\verify_public_release.py --strict-git --release
+py -3 tools\verify_public_release.py --strict-git
 ```
+
+当前限时预发布没有伪造缺失的 Nop 终态证据，因此不运行最终 Release 门禁。Nop、
+Oracle 与 remediation 三套证据全部齐备并封存后，再运行
+`finalize_public_release.py --check` 和
+`verify_public_release.py --strict-git --release`。
 
 完成 [`docs/demo-runbook.md`](docs/demo-runbook.md) 的本地安装和真实复跑后，可以启动
 Harbor Viewer 查看本机私有 Job：
