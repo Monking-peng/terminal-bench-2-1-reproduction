@@ -1,14 +1,14 @@
 # Terminal-Bench 2.1 复刻研究报告
 
-> 当前状态：核心 Demo、89 题 Oracle 初跑及 5 题修复性重跑已完成并封存；
-> Nop 全量尚未达到终态。为满足限时交付，本文同时给出 Nop 的真实截止截面和
-> “89 题全为 Reward 0”的明确标注推定情景；推定值不是实测证据。
+> 当前状态：核心 Demo、89 题 Oracle 初跑、5 题修复性重跑和 89 题 Nop
+> 负对照均已真实运行结束。Nop 结果为 0 个 Reward 1、86 个 Reward 0 和
+> 3 个未评分 `VerifierTimeoutError`；异常没有被改写成 Reward 0。
 
 ## 结论
 
 **Terminal-Bench 2.1 测的不是“模型会不会写答案”，而是“模型、Agent 和运行环境能不能一起把事做完”。** [Terminal-Bench 2.0 论文](https://arxiv.org/abs/2601.11868)定义了评测方法和 89 个真实终端任务；2.1 是后续维护版本，[发布说明](https://www.tbench.ai/news/terminal-bench-2-1)重点处理外部依赖漂移、资源错配和题目/测试不一致。模型只是“大脑”，Agent 控制器、Shell、文件系统、依赖安装、容器和 Verifier 才是“手脚”。任何一层出错，表面上都可能只是一个 0。
 
-**这次复刻已经跑通真实闭环并完成 89 题 Oracle 系统体检，但没有把它包装成官方模型榜单复现。** 官方 `regex-log` 上，Oracle=1、Nop=0、Codex 0.125.0 + GPT-5.5 xhigh=1；真实 Agent Trial 用时 307.768 秒，记录 123,365 input（其中 104,064 cached）和 6,145 output tokens，按价格快照估算约 0.333 美元，并非账单金额。另一个重任务 `train-fasttext` 的 Oracle 也通过，并固化出 106,785,163 bytes 的模型文件；公开仓库只保留结果、大小和 SHA256，不分发模型或 Yelp 运行数据。
+**这次复刻已经跑通真实闭环，并完成 89 题 Oracle 和 Nop 系统体检，但没有把它包装成官方模型榜单复现。** 官方 `regex-log` 上，Oracle=1、Nop=0、Codex 0.125.0 + GPT-5.5 xhigh=1；真实 Agent Trial 用时 307.768 秒，记录 123,365 input（其中 104,064 cached）和 6,145 output tokens，按价格快照估算约 0.333 美元，并非账单金额。另一个重任务 `train-fasttext` 的 Oracle 也通过，并固化出 106,785,163 bytes 的模型文件；公开仓库只保留结果、大小和 SHA256，不分发模型或 Yelp 运行数据。
 
 ## 系统怎么工作
 
@@ -41,14 +41,13 @@
 |---|---:|---:|---:|---:|---|
 | Oracle 初跑 | 89/89 | 79 | 5 | 5 | 真实、已封存 |
 | 异常定向重跑 | 5/5 | 3 | 0 | 2 | 真实、已封存；不替换初跑 |
-| Nop 截止截面 | 13/89 | 0 | 13 | 0 | 真实、Job 未结束 |
-| Nop 限时推定情景 | 89/89 | 0 | 89 | 0 | **推定，不是实测** |
+| Nop 全量负对照 | 89/89 | 0 | 86 | 3 | 真实运行已结束；异常保持未评分 |
 
-**Oracle 与 remediation 已有不可变证据清单，完整下载包将在 Nop 终态后随最终 Release 发布。** Oracle 严格报告 SHA256 为 `fd4c2e991f5adc6f24e6356f093e99950773f5e69553286f6e550c83a156c835`，799 文件证据清单 SHA256 为 `0e21c9e2fe1f66fe0dcc74f0e7f3c35059b2fbe5d35a80740e42cea6a23e4037`；remediation 严格报告 SHA256 为 `199a9d762b391b21ad168f1772f616331257da3ed0bc3d1f81d66bcbbb93d420`，50 文件证据清单 SHA256 为 `0184c7abe4dbfc0abd770bb7785e15a787c47d98fb12f5b94fd566d965394454`。预发布页面只声明这些已核验事实，不假装完整证据包已经公开。
+**Oracle、remediation 和 Nop 都已有本地不可变证据清单，页面只展示能被这些证据核对的事实。** Oracle 严格报告 SHA256 为 `fd4c2e991f5adc6f24e6356f093e99950773f5e69553286f6e550c83a156c835`，799 文件证据清单 SHA256 为 `0e21c9e2fe1f66fe0dcc74f0e7f3c35059b2fbe5d35a80740e42cea6a23e4037`；remediation 严格报告 SHA256 为 `199a9d762b391b21ad168f1772f616331257da3ed0bc3d1f81d66bcbbb93d420`，50 文件证据清单 SHA256 为 `0184c7abe4dbfc0abd770bb7785e15a787c47d98fb12f5b94fd566d965394454`；Nop 严格报告 SHA256 为 `bb2a2105a44f12e50dba87a6a45294bd2c4ff98867d6c13450698d8e129b9778`，717 文件证据清单 SHA256 为 `2de71f1f7f5c525e4cae6a47efd17e461c42f524b0e416fd6a0e0b1d6ffa9d7d`。Nop 严格报告的 `status=incomplete` 不是说 Job 没跑完，而是如实保留了 3 个没有 Reward 的超时异常。
 
 **修复性重跑证明三次 Docker Hub `EOF` 是可恢复的基础设施故障，两次 PyTorch Verifier 900 秒超时则稳定复现。** 初跑中的 `break-filter-js-from-html`、`reshard-c4-data`、`make-mips-interpreter` 在零重试重跑中全部得到 Reward 1；`torch-tensor-parallelism`、`torch-pipeline-parallelism` 仍超时。另有 5 个完成但 Reward 0 的 Oracle 任务，原始结果全部保留，未用重跑改写。
 
-**Nop 的 89/89 全零只是限时情景，不进入实测汇总。** 截止 `2026-07-25T03:49:57.753264Z`，真实 Job 已完成 13 题，13 题均为 Reward 0，无异常、无重试；其余 76 题尚未终态。因为 Nop 不执行任何动作，全零是合理预期，但只有完整运行才能排除某些任务因初始状态或 Verifier 问题“什么都不做也通过”。机器可读披露见 [`nop-89-timeboxed-scenario.json`](nop-89-timeboxed-scenario.json)。
+**Nop 已经完整运行，真实结论是“86 个明确的 Reward 0，加 3 个裁判超时”，不是“89 题全零”。** Job `full-nop-89-20260725-113039` 的 89 个 Trial 都到达终态，Reward 1 为 0、Reward 0 为 86、retries=0；`torch-tensor-parallelism`、`pytorch-model-recovery`、`torch-pipeline-parallelism` 发生 `VerifierTimeoutError`，因此保持未评分。这个结果既证明什么都不做没有误过任何已评分任务，也暴露了 Verifier 超时；把 3 个异常直接填成 0 会掩盖系统问题。
 
 ## 三个关键发现
 
@@ -62,7 +61,7 @@
 
 **Oracle/Nop 只回答系统是否健康，本来就不构成官方 Agent 分数。** 本地控制汇总让基础设施异常保持 unscored，以便定位原因；而[官方排行榜规则](https://github.com/harbor-framework/terminal-bench-2-1/blob/5c8eadf1f393183288fa08b8f73ca9a469cc5e00/leaderboard/SUBMIT.md)明确规定，正式模型提交中的 errored Trial 按 reward 0 计。三种概念回答的问题不同，不能混用。
 
-**一套可提交的 Agent 结果还需要每题至少 5 次、公开上传 Harbor Hub、CI 重算和维护者轨迹审查。** 单个 Agent 至少是 89×5=445 Trials；五套 Agent/模型矩阵共 2,225 Trials，是本项目设计的扩展对比实验，不是官方强制要求。本项目保留了这些完整入口，但没有在缺少预算授权时自动发起。限时推定值单独标记、单独存放，永不冒充实测或进入正式分数。
+**一套可提交的 Agent 结果还需要每题至少 5 次、公开上传 Harbor Hub、CI 重算和维护者轨迹审查。** 单个 Agent 至少是 89×5=445 Trials；五套 Agent/模型矩阵共 2,225 Trials，是本项目设计的扩展对比实验，不是官方强制要求。本项目保留了这些完整入口，但没有在缺少预算授权时自动发起。Oracle/Nop 控制实验只用于检查系统，不会冒充真实模型成绩或进入正式分数。
 
 ## 产品判断
 

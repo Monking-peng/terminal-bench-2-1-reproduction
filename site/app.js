@@ -24,10 +24,9 @@ function bindSummary(data) {
 
   document.querySelectorAll("[data-short-hash]").forEach((element) => {
     const value = getPath(data, element.dataset.shortHash);
-    if (typeof value === "string") {
-      element.textContent = value.slice(0, 12);
-      element.title = value;
-    }
+    if (typeof value !== "string") return;
+    element.textContent = value.slice(0, 12);
+    element.title = value;
   });
 
   document.querySelectorAll("[data-format-bytes]").forEach((element) => {
@@ -42,43 +41,8 @@ async function loadSummary() {
     if (!response.ok) throw new Error(`summary request failed: ${response.status}`);
     bindSummary(await response.json());
   } catch (error) {
-    console.warn("Using the audited values embedded in the page.", error);
+    console.warn("Using the audited fallback values embedded in the page.", error);
   }
 }
 
-function updateReadingProgress() {
-  const root = document.documentElement;
-  const scrollable = root.scrollHeight - root.clientHeight;
-  const progress = scrollable > 0 ? (root.scrollTop / scrollable) * 100 : 0;
-  document.querySelector("#reading-progress").style.width = `${progress}%`;
-}
-
-function enableReveals() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const targets = [
-    ...document.querySelectorAll(
-      ".section-heading, .control-cell, .fact-grid article, .baseline-board article, .baseline-status, .pipeline li, .brain-hands > div, .finding-layout > *, .ledger article, .release-panel"
-    ),
-  ];
-  targets.forEach((target) => target.setAttribute("data-reveal", ""));
-  document.body.classList.add("reveal-ready");
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-  );
-  targets.forEach((target) => observer.observe(target));
-}
-
 loadSummary();
-enableReveals();
-updateReadingProgress();
-window.addEventListener("scroll", updateReadingProgress, { passive: true });
-window.addEventListener("resize", updateReadingProgress);

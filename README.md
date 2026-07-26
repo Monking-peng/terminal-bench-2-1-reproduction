@@ -4,9 +4,9 @@
 
 > 官方任务 → Docker 隔离环境 → Agent 安装与推理 → 终端操作 → 测试延迟注入 → Verifier 评分 → Token/成本/轨迹落盘 → Harbor Viewer 展示
 
-当前成果包括完整的 Oracle 89 题首轮控制、5 题定向 remediation，以及限时运行至
-13/89 的 Nop 负对照。**Nop 尚未完成全部 89 题，真实模型的官方规模实验也没有执行，
-因此这不是全量排行榜复现或正式分数。**
+当前成果包括完整的 Oracle 89 题首轮控制、5 题定向 remediation，以及已经结束的
+Nop 89 题负对照。**这些实验验证的是评测系统，不是模型排行榜；真实模型的官方规模
+实验尚未执行，因此本项目不声称复现了官方分数。**
 
 面试官可直接从
 [GitHub Pages 一页案例](https://monking-peng.github.io/terminal-bench-2-1-reproduction/)
@@ -22,10 +22,11 @@ benchmark score：
 |---|---:|---|---|
 | Oracle 首轮控制 | **89/89 终态** | Reward=1：79；Reward=0：5；未评分异常：5 | 已本地不可覆盖封存 |
 | Oracle 定向 remediation | **5/5 终态** | 3 个异常恢复为 Reward=1；2 个 Verifier timeout 再次超时 | 独立封存，不替换首轮结果 |
-| Nop 限时负对照 | **13/89 终态** | 已完成的 13 题全部 Reward=0；其余 76 题未终态 | 限时截止观测，不是完整控制 |
+| Nop 全量负对照 | **89/89 终态** | Reward=1：0；Reward=0：86；未评分异常：3 | 真实运行已结束；严格报告保持 `incomplete` |
 
-> **推定情景（未实测）：**如果剩余 76 题延续当前 13 题的结果，Nop 会得到
-> 89/89 Reward=0。这个数字只是明确标注的外推，不是实测结果、正式分数或排行榜成绩。
+> Nop Job `full-nop-89-20260725-113039` 的 89 个 Trial 都已结束，且没有发生重试。
+> 其中 86 题得到 Reward 0，3 题发生 `VerifierTimeoutError`，因此没有 Reward。
+> 严格报告把这 3 题保留为未评分异常，不会为了凑出“89 题全零”而把异常改写成 Reward 0。
 
 单题关键 Demo 于 2026-07-24 完成。官方 `regex-log` 任务的三组对照实验如下：
 
@@ -101,7 +102,7 @@ declared/observed 均为 89，官方 ref 无缺失；[`manifests/registry-resolu
 | `train-fasttext` 第二复杂样例 | ✅ Oracle 与 artifact 已完成 | 首轮 2 tests passed；补充 Trial 固化 106.8 MB `model.bin`；真实 Agent 尚未运行 |
 | 89 题 Oracle 首轮控制 | ✅ 已完成并封存 | 89/89 终态；Reward=1/0 为 79/5；另有 5 个未评分异常 |
 | Oracle 异常 remediation | ✅ 已完成并独立封存 | 精确重跑 5 个首轮异常；3 个恢复，2 个 Verifier timeout 仍未解决 |
-| 89 题 Nop 负对照 | ⏱ 限时截止 | 13/89 已终态且全部 Reward=0；其余 76 题未终态 |
+| 89 题 Nop 负对照 | ✅ 真实运行已结束 | 89/89 终态；Reward=1/0 为 0/86；另有 3 个未评分 Verifier 超时；retries=0 |
 | 正式 Agent 全量实验 | ⏳ 未完成 | 尚未执行官方规模的 89 题 × 5 attempts |
 | 全 Agent / 全环境后端 extras | ✅ 依赖与接线已完成 | 29 个锁定发行包、28 个公开 import、22 个公开环境 factory、23 个环境 CLI config、2 个 Agent factory 均验证；SkyPilot 私有 EA API 除外 |
 | 官方与本地全量配置 | ✅ 已完成 | 官方 Daytona/64 并发原始配置，以及 Oracle/Nop 89 题、Codex 89×5、五个 Agent/模型系统 89×5 本地 Docker 配置 |
@@ -109,14 +110,16 @@ declared/observed 均为 89，官方 ref 无缺失；[`manifests/registry-resolu
 | Frontier Finance | ⏳ 未在本工程完成 | 本仓库当前只承载 Terminal-Bench 2.1 |
 
 官方配置是 89 题、5 attempts、64 并发、Daytona 环境；仅 Codex 一行即为 **445 Trials**。
-当前真实批量证据是 Oracle 89 题首轮、5 个首轮异常的独立 remediation，以及 Nop 的
-13 题限时观测。它们是系统控制，不是模型成绩，不能与官方排行榜分数直接比较。
+当前真实批量证据是 Oracle 89 题首轮、5 个首轮异常的独立 remediation，以及 Nop
+89 题全量运行。它们是系统控制，不是模型成绩，不能与官方排行榜分数直接比较。
 
 Oracle 首轮的 5 个 Reward=0 是已评分任务失败；另有 5 个 Trial 因 3 个环境启动异常和
 2 个 `VerifierTimeoutError` 保持未评分。定向 remediation 只把这 5 个异常另行重跑：
 3 个环境启动异常恢复为 Reward=1，2 个 Verifier timeout 再次超时。首轮统计始终保留，
-没有被重跑结果覆盖。Nop 在截止时完成 13 题，13 题均为 Reward=0；剩余 76 题没有达到
-终态，因此不能把“89/89 全部为 0”写成实测事实。
+没有被重跑结果覆盖。Nop 的 89 个 Trial 均已结束：86 个 Reward=0，0 个 Reward=1，
+`torch-tensor-parallelism`、`pytorch-model-recovery` 和 `torch-pipeline-parallelism` 发生
+`VerifierTimeoutError`，3 题保持未评分。也就是说，真实结论是“86 个明确的 0，加 3 个
+裁判超时”，不是“89 个 Reward 0”。
 
 Harbor 的 `--all-extras` 已完整安装，venv 约 8.1GB。无凭据验证报告见
 [`reports/generated/harbor-extras-validation.json`](reports/generated/harbor-extras-validation.json)。
@@ -128,8 +131,9 @@ access：发行包已锁定安装，但 `sky.sandbox` 不公开，因此单独�
 伪装全绿。
 
 全量矩阵审计器可从本地私有 Trial 重新生成工作报告；该临时报告不进入干净公开历史。
-Oracle 首轮和 remediation 已完成严格审计，Nop 仍是 13/89 的限时数据；这些控制实验
-永不输出 benchmark score。脚本也不会合并不同版本、reasoning、工具、环境、超时、
+Oracle 首轮、remediation 和 Nop 全量运行均已完成审计。Nop 严格报告仍显示
+`status=incomplete`，原因是 3 个 Verifier 超时保持 unscored，而不是运行仍未结束；这些
+控制实验永不输出 benchmark score。脚本也不会合并不同版本、reasoning、工具、环境、超时、
 并发或 retry 配置。只有真实模型的 89×5 全部通过 provenance、异常与 Reward
 交叉校验后，才会输出本地 benchmark score；它仍不会自动标成官方排行榜等价复现。
 
@@ -143,8 +147,8 @@ py -3 -m unittest discover -s tests -p "test_*.py"
 py -3 tools\verify_public_release.py --strict-git
 ```
 
-当前限时预发布没有伪造缺失的 Nop 终态证据，因此不运行最终 Release 门禁。Nop、
-Oracle 与 remediation 三套证据全部齐备并封存后，再运行
+当前公开页面只展示已核验事实，不会把 Nop 的 3 个未评分异常改写成 Reward 0。Nop、
+Oracle 与 remediation 三套证据全部完成最终 Release 封装后，再运行
 `finalize_public_release.py --check` 和
 `verify_public_release.py --strict-git --release`。
 

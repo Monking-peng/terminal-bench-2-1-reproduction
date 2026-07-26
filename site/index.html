@@ -3,464 +3,348 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Terminal-Bench 2.1 独立复现：从模型、Agent、容器、Verifier 到证据链的可审计评测工程。">
-    <meta name="theme-color" content="#0f2742">
-    <meta property="og:title" content="Terminal-Bench 2.1 复现档案">
-    <meta property="og:description" content="不是一张分数表，而是一条能逐层核验的 Agent benchmark 证据链。">
+    <meta name="description" content="Terminal-Bench 2.1 独立复刻：复现官方任务、容器、Agent、Verifier 与证据保存组成的完整评测系统。">
+    <meta name="theme-color" content="#edf4fb">
+    <meta property="og:title" content="Terminal-Bench 2.1 深度复刻">
+    <meta property="og:description" content="复刻排行榜背后的完整 Agent 评测系统。">
     <meta property="og:type" content="website">
-    <title>Terminal-Bench 2.1 / 复现档案</title>
+    <title>Terminal-Bench 2.1 深度复刻</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
-    <div class="progress-track" aria-hidden="true">
-      <span id="reading-progress"></span>
-    </div>
 
-    <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="返回页面顶部">
-        <span class="wordmark-mark">TB</span>
-        <span>
-          <strong>2.1 Reproduction</strong>
-          <small>Independent evaluation record</small>
-        </span>
-      </a>
-      <nav class="topnav" aria-label="页面导航">
-        <a href="#proof">关键证据</a>
-        <a href="#system">系统结构</a>
-        <a href="#ledger">复核清单</a>
-        <a class="nav-cta" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction">GitHub 仓库</a>
-      </nav>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="返回页面顶部">
+          <span class="brand-mark" aria-hidden="true">TB</span>
+          <span class="brand-copy">
+            <strong>Terminal-Bench 2.1</strong>
+            <small>独立复刻项目</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="页面导航">
+          <a class="nav-section" href="#overview">项目介绍</a>
+          <a class="nav-section" href="#system">运行流程</a>
+          <a class="nav-section" href="#results">实验结果</a>
+          <a class="nav-section" href="#evidence">证据与边界</a>
+          <a class="nav-github" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction">GitHub 仓库</a>
+        </nav>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>独立复现工程 · 2026</span>
-            </div>
-            <h1 id="hero-title">把一个 Agent benchmark，<em>拆到每一层都能验。</em></h1>
-            <p class="hero-lede">
-              我复现的不是一张“模型得了几分”的表，而是从官方任务、隔离容器、
-              Agent 终端操作、延迟注入测试到证据封存的完整评测系统。
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#proof">
-                <span>先看决定性证据</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 10h11M11 6l4 4-4 4"></path>
-                </svg>
-              </a>
-              <a class="button button-secondary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/research-report.md">
-                阅读浓缩报告
-              </a>
-            </div>
-            <p class="hero-note">
-              <strong>边界先讲清：</strong>核心闭环与 Oracle 89 题控制已真实跑通；Nop 只完成
-              13/89，本项目不把限时观测或推定情景包装成正式分数。
-            </p>
+        <div class="page-shell hero-inner">
+          <p class="eyebrow">TERMINAL-BENCH 2.1 · INDEPENDENT REPRODUCTION</p>
+          <h1 class="key-line" id="hero-title">复刻排行榜背后的完整评测系统</h1>
+          <p class="hero-summary">
+            出于时间与成本考虑，我没有让真实模型执行官方规模的 89×5 次全面测评，也没有生成排行榜成绩。
+            这个项目重点复现任务如何运行、结果如何评分、失败如何归因，以及证据如何保存。
+          </p>
+          <p class="hero-explanation">
+            这不是让模型回答一道题后展示一个结果，而是把模型放进真实终端，让 Agent 安装依赖、查看文件、修改程序和运行命令，最后再由独立测试判断任务是否真正完成。
+          </p>
+          <div class="hero-actions" aria-label="项目入口">
+            <a class="button button-primary" href="#results">查看真实实验结果</a>
+            <a class="button button-secondary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/research-report.md">阅读研究报告</a>
           </div>
 
-          <aside class="hero-record" aria-label="复现档案摘要">
-            <div class="record-index" aria-hidden="true">89</div>
-            <div class="record-header">
-              <span>RECORD / 01</span>
-              <span>TB21-RP</span>
+          <dl class="hero-stats" aria-label="项目关键数字">
+            <div>
+              <dt>官方任务</dt>
+              <dd data-field="dataset.task_count">89</dd>
+              <small>逐题锁定版本与摘要</small>
             </div>
-            <dl class="record-list">
-              <div>
-                <dt>公开任务</dt>
-                <dd data-field="dataset.task_count">89</dd>
-              </div>
-              <div>
-                <dt>核心闭环</dt>
-                <dd class="state-pass">已验证</dd>
-              </div>
-              <div>
-                <dt>官方榜单</dt>
-                <dd>未声称</dd>
-              </div>
-              <div>
-                <dt>证据形式</dt>
-                <dd>SHA-256</dd>
-              </div>
-            </dl>
-            <div class="record-seal">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 12.5l2 2 4-5"></path>
-                <circle cx="12" cy="12" r="9"></circle>
-              </svg>
-              <span>配置、结果、轨迹<br>三者交叉核验</span>
+            <div>
+              <dt>核心三对照</dt>
+              <dd><span data-field="critical_demo.oracle_reward">1</span> / <span data-field="critical_demo.nop_reward">0</span> / <span data-field="critical_demo.agent_reward">1</span></dd>
+              <small>Oracle / Nop / Codex</small>
             </div>
-          </aside>
-        </div>
-        <div class="hero-ruler" aria-hidden="true">
-          <span>MODEL</span><i></i><span>AGENT</span><i></i><span>TERMINAL</span><i></i><span>VERIFIER</span>
+            <div>
+              <dt>Oracle 全量</dt>
+              <dd><span data-field="full_controls.final_results.oracle.reward_one">79</span> / <span data-field="full_controls.final_results.oracle.reward_zero">5</span> / <span data-field="full_controls.final_results.oracle.exceptions">5</span></dd>
+              <small>Reward 1 / Reward 0 / 异常</small>
+            </div>
+            <div>
+              <dt>Nop 全量</dt>
+              <dd><span data-field="full_controls.final_results.nop.reward_one">0</span> / <span data-field="full_controls.final_results.nop.reward_zero">86</span> / <span data-field="full_controls.final_results.nop.exceptions">3</span></dd>
+              <small>Reward 1 / Reward 0 / 异常</small>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section class="section proof-section" id="proof" aria-labelledby="proof-title">
-        <div class="section-kicker"><span>01</span> 决定性证据</div>
-        <div class="section-heading">
-          <h2 id="proof-title">同一道官方题，三组对照把系统钉住。</h2>
-          <p>
-            Oracle 验证环境与标准答案，Nop 验证评分器不会白送分，真实 Agent
-            才验证“模型大脑 + Agent 手脚”能独立完成任务。
-          </p>
-        </div>
-
-        <div class="control-board" aria-label="regex-log 三组对照结果">
-          <article class="control-cell">
-            <div class="control-meta">
-              <span>正向上界</span>
-              <code>ORACLE</code>
-            </div>
-            <div class="reward"><span>Reward</span><strong data-field="critical_demo.oracle_reward">1</strong></div>
-            <p>证明官方解答、容器和 Verifier 能形成有效闭环。</p>
-          </article>
-          <div class="control-link" aria-hidden="true"><span></span></div>
-          <article class="control-cell">
-            <div class="control-meta">
-              <span>负向下界</span>
-              <code>NOP</code>
-            </div>
-            <div class="reward reward-negative"><span>Reward</span><strong data-field="critical_demo.nop_reward">0</strong></div>
-            <p>证明什么都不做不会误过，评分器具备区分能力。</p>
-          </article>
-          <div class="control-link" aria-hidden="true"><span></span></div>
-          <article class="control-cell control-cell-agent">
-            <div class="control-meta">
-              <span>真实系统</span>
-              <code>CODEX</code>
-            </div>
-            <div class="reward"><span>Reward</span><strong data-field="critical_demo.agent_reward">1</strong></div>
-            <p>证明真实模型经 Agent 操作终端后通过了外部隐藏测试。</p>
-          </article>
-        </div>
-
-        <div class="fact-grid">
-          <article>
-            <span class="fact-label">任务</span>
-            <strong data-field="critical_demo.task">regex-log</strong>
-            <small>Terminal-Bench 2.1 官方任务</small>
-          </article>
-          <article>
-            <span class="fact-label">真实耗时</span>
-            <strong><span data-field="critical_demo.duration_seconds">307.768</span><sup>s</sup></strong>
-            <small>安装、操作、验证完整计时</small>
-          </article>
-          <article>
-            <span class="fact-label">标准轨迹</span>
-            <strong><span data-field="critical_demo.trajectory_steps">10</span><sup>原始 steps</sup></strong>
-            <small><span data-field="critical_demo.public_trajectory_steps">8</span> 步公开 · <span data-field="critical_demo.trajectory_schema">ATIF 1.7</span></small>
-          </article>
-          <article>
-            <span class="fact-label">成本估算</span>
-            <strong>$<span data-field="critical_demo.estimated_cost_usd">0.332887</span></strong>
-            <small>适配器估算，不等同账单</small>
-          </article>
-        </div>
-
-        <div class="claim-boundary">
-          <div>
-            <span class="boundary-mark boundary-yes" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"></path></svg>
-            </span>
-            <p><strong>能推出：</strong>关键评测链路真实、可用、能留痕，也能识别空操作。</p>
-          </div>
-          <div>
-            <span class="boundary-mark boundary-no" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></svg>
-            </span>
-            <p><strong>不能推出：</strong>一个成功 Trial 不能代表 89 题总体能力，更不是官方榜单成绩。</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section baseline-section" id="controls" aria-labelledby="controls-title">
-        <div class="section-kicker"><span>02</span> 全量系统控制</div>
-        <div class="section-heading">
-          <h2 id="controls-title">Oracle 已完整封存；Nop 只报告限时实测。</h2>
-          <p>
-            Oracle 首轮覆盖全部 89 题；Nop 截止时完成 13 题。两者都只校验
-            环境、解法和裁判，不代表任何模型的 benchmark score。
-          </p>
-        </div>
-
-        <div class="baseline-board">
-          <article>
-            <div class="baseline-title">
-              <span>POSITIVE CONTROL</span>
-              <code>ORACLE / 89 实测</code>
-            </div>
-            <div class="baseline-metric">
-              <strong data-field="full_controls.final_results.oracle.reward_one">79</strong>
-              <span>Reward = 1</span>
-            </div>
-            <dl>
-              <div>
-                <dt>终态 Trial</dt>
-                <dd data-field="full_controls.final_results.oracle.terminal_trials">89</dd>
-              </div>
-              <div>
-                <dt>未评分异常</dt>
-                <dd data-field="full_controls.final_results.oracle.exceptions">5</dd>
-              </div>
-              <div>
-                <dt>Reward = 0</dt>
-                <dd data-field="full_controls.final_results.oracle.reward_zero">5</dd>
-              </div>
-            </dl>
-          </article>
-          <div class="baseline-axis" aria-hidden="true">
-            <span>HEALTH<br>BOUND</span>
-            <i></i>
-            <span>FALSE-PASS<br>BOUND</span>
-          </div>
-          <article>
-            <div class="baseline-title">
-              <span>NEGATIVE CONTROL</span>
-              <code>NOP / 13 实测</code>
-            </div>
-            <div class="baseline-metric baseline-metric-nop">
-              <strong data-field="full_controls.final_results.nop.reward_zero">13</strong>
-              <span>Reward = 0</span>
-            </div>
-            <dl>
-              <div>
-                <dt>终态 Trial</dt>
-                <dd data-field="full_controls.final_results.nop.terminal_trials">13</dd>
-              </div>
-              <div>
-                <dt>明确异常</dt>
-                <dd data-field="full_controls.final_results.nop.exceptions">0</dd>
-              </div>
-              <div>
-                <dt>Reward = 1</dt>
-                <dd data-field="full_controls.final_results.nop.reward_one">0</dd>
-              </div>
-            </dl>
-          </article>
-        </div>
-
-        <div class="baseline-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <p>
-            <strong>当前状态：</strong>
-            <span data-field="full_controls.status_label">Oracle 89/89 已真实封存：79 个 Reward=1、5 个 Reward=0、5 个未评分异常；remediation 5/5 已终态：3 个恢复、2 个再次超时；Nop 截止时仅完成 13/89，13 个均为 Reward=0，其余 76 个未终态。推定 89/89 全为 0 只是未实测情景，不是正式分数。</span>
-          </p>
-        </div>
-
-        <div class="baseline-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <p>
-            <strong>修复性重跑：</strong>首轮的
-            <span data-field="remediation.targeted_cases">5</span> 个异常全部独立重跑；
-            <span data-field="remediation.resolved_cases">3</span> 个恢复，
-            <span data-field="remediation.unresolved_cases">2</span> 个 Verifier timeout 仍未解决。
-            这组结果补充解释首轮异常，不覆盖 Oracle 首轮统计。
-          </p>
-        </div>
-      </section>
-
-      <section class="section system-section" id="system" aria-labelledby="system-title">
-        <div class="section-kicker"><span>03</span> 模型大脑 + Agent 手脚</div>
-        <div class="section-heading section-heading-light">
-          <h2 id="system-title">一条 Trial，是六层连续发生的受控实验。</h2>
-          <p>
-            模型只负责判断下一步做什么；真正把任务做完的是 Agent 控制器和终端工具。
-            最终裁判独立运行，模型说“完成了”不算证据。
-          </p>
-        </div>
-
-        <ol class="pipeline">
-          <li>
-            <span class="pipeline-number">01</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 3v3M16 3v3M8 18v3M16 18v3"></path></svg>
-            </div>
-            <h3>锁定任务</h3>
-            <p>固定数据集引用、题目 digest、资源和超时。</p>
-          </li>
-          <li>
-            <span class="pipeline-number">02</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 7l7-4 7 4v10l-7 4-7-4zM5 7l7 4 7-4M12 11v10"></path></svg>
-            </div>
-            <h3>隔离环境</h3>
-            <p>每条 Trial 使用独立容器，避免状态串扰。</p>
-          </li>
-          <li>
-            <span class="pipeline-number">03</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"></circle><path d="M5 20c.7-4.3 3-6.5 7-6.5s6.3 2.2 7 6.5M4 4h3M17 4h3"></path></svg>
-            </div>
-            <h3>模型决策</h3>
-            <p>模型阅读目标与反馈，决定下一项操作。</p>
-          </li>
-          <li>
-            <span class="pipeline-number">04</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9l3 3-3 3M12 15h5"></path></svg>
-            </div>
-            <h3>Agent 执行</h3>
-            <p>控制 Shell、文件系统、编译器与包管理器。</p>
-          </li>
-          <li>
-            <span class="pipeline-number">05</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"></path></svg>
-            </div>
-            <h3>延迟验证</h3>
-            <p>Agent 退出后才注入并运行隐藏测试。</p>
-          </li>
-          <li>
-            <span class="pipeline-number">06</span>
-            <div class="pipeline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.6-3 7.5-8 9-5-1.5-8-4.4-8-9V7zM8 12l2.5 2.5L16 9"></path></svg>
-            </div>
-            <h3>证据封存</h3>
-            <p>保存 reward、异常、时间、Token、轨迹与哈希。</p>
-          </li>
-        </ol>
-
-        <div class="brain-hands">
-          <div class="brain-card">
-            <span class="card-caption">THE BRAIN</span>
-            <h3>模型决定“做什么”</h3>
-            <p data-field="critical_demo.model">openai/gpt-5.5</p>
-          </div>
-          <div class="signal" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="hands-card">
-            <span class="card-caption">THE HANDS</span>
-            <h3>Agent 决定“怎么做”</h3>
-            <p data-field="critical_demo.agent">Codex 0.125.0</p>
-          </div>
-          <div class="signal" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="judge-card">
-            <span class="card-caption">THE JUDGE</span>
-            <h3>Verifier 决定“算不算”</h3>
-            <p>外部测试 · Reward 0/1</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section finding-section" aria-labelledby="finding-title">
-        <div class="section-kicker"><span>04</span> 复现中最重要的发现</div>
-        <div class="finding-layout">
-          <div>
-            <h2 id="finding-title">同一份配置，<br>不一定是同一次实验。</h2>
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">01 · 项目整体介绍</p>
+            <h2 class="key-line" id="overview-title">这是一个完整的 Agent 评测系统复刻项目</h2>
             <p>
-              首轮 Oracle 批量控制中，依赖冷启动曾占满 Verifier 的官方时限。
-              如果报告只留下 0/1，就会把基础设施噪声误写成模型能力。
+              Terminal-Bench 2.1 包含 89 个终端任务，覆盖编译、调试、数据处理、模型训练、安全修复和系统配置等场景。每个任务都不是问答题，而是一项需要在计算机环境中真正完成的工作。
             </p>
-          </div>
-          <blockquote>
-            <span>我的判断</span>
-            <p>Agent benchmark 的首要产品能力不是“排一个榜”，而是让每次失败都能归因。</p>
-          </blockquote>
-          <div class="finding-rule">
-            <span>Agent failure</span>
-            <i></i>
-            <span>Verifier timeout</span>
-            <i></i>
-            <span>Infrastructure exception</span>
+          </header>
+
+          <div class="table-scroll" role="region" aria-label="评测系统组成部分" tabindex="0">
+            <table>
+              <caption>评测系统组成部分及职责</caption>
+              <thead>
+                <tr>
+                  <th scope="col">组成部分</th>
+                  <th scope="col">在项目中负责什么</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">官方任务</th><td>告诉 Agent 需要完成什么工作，并定义允许使用的资源与时间。</td></tr>
+                <tr><th scope="row">Harbor</th><td>创建并管理每一次评测实验，记录配置、状态、时间和异常。</td></tr>
+                <tr><th scope="row">Docker</th><td>为每个任务提供独立运行环境，避免任务之间互相影响。</td></tr>
+                <tr><th scope="row">模型</th><td>理解任务和当前反馈，判断下一步应该做什么。</td></tr>
+                <tr><th scope="row">Agent</th><td>把模型的判断变成终端命令、文件修改和工具调用。</td></tr>
+                <tr><th scope="row">Verifier</th><td>在 Agent 结束后独立执行测试，决定任务是否完成。</td></tr>
+                <tr><th scope="row">实验记录</th><td>保存配置、结果、异常、操作轨迹和文件哈希。</td></tr>
+                <tr><th scope="row">Viewer 与页面</th><td>展示实验过程、真实结果、失败原因和公开证据。</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <section class="section ledger-section" id="ledger" aria-labelledby="ledger-title">
-        <div class="section-kicker"><span>05</span> 复核清单</div>
-        <div class="section-heading">
-          <h2 id="ledger-title">结论旁边，必须放得下证据。</h2>
-          <p>
-            面试官无需相信我的描述：版本、配置、结果、Verifier 输出和公开轨迹都可以逐项下钻。
-          </p>
-        </div>
+      <section class="section section-tint" id="system" aria-labelledby="system-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">02 · 系统如何运行</p>
+            <h2 class="key-line" id="system-title">一条 Trial 是一场完整的受控实验</h2>
+            <p>模型只负责判断下一步做什么；Agent 负责操作终端；Verifier 负责判断最终结果算不算完成。</p>
+          </header>
 
-        <div class="ledger">
-          <article>
-            <div class="ledger-head">
-              <span class="ledger-status">LOCKED</span>
-              <span>01 / VERSION</span>
-            </div>
-            <h3>上游版本锁</h3>
-            <dl>
-              <div><dt>Harbor</dt><dd data-field="runtime.harbor_version">0.20.0</dd></div>
-              <div><dt>Harbor commit</dt><dd><code data-short-hash="runtime.harbor_commit">459ff6ec9941</code></dd></div>
-              <div><dt>TB 2.1 commit</dt><dd><code data-short-hash="runtime.terminal_bench_commit">5c8eadf1f393</code></dd></div>
-            </dl>
-          </article>
-          <article>
-            <div class="ledger-head">
-              <span class="ledger-status">SEALED</span>
-              <span>02 / RESULT</span>
-            </div>
-            <h3>Trial 结果证据</h3>
-            <ul>
-              <li><span></span>实际执行 config 与 lock</li>
-              <li><span></span>result.json 与 reward.txt</li>
-              <li><span></span>Verifier 原始输出</li>
-              <li><span></span>ATIF 公开轨迹</li>
-            </ul>
-          </article>
-          <article>
-            <div class="ledger-head">
-              <span class="ledger-status">HASHED</span>
-              <span>03 / ARTIFACT</span>
-            </div>
-            <h3>大文件不进 Git</h3>
-            <p class="artifact-name" data-field="artifact_demo.task">train-fasttext</p>
-            <p class="artifact-size"><span data-format-bytes="artifact_demo.artifact_bytes">106.8 MB</span> model artifact</p>
-            <code class="artifact-hash" data-short-hash="artifact_demo.artifact_sha256">0110122f1553</code>
-          </article>
-        </div>
+          <ol class="process-list">
+            <li><span>01</span><strong>读取官方任务</strong><p>锁定任务版本、配置、资源和超时。</p></li>
+            <li><span>02</span><strong>创建隔离环境</strong><p>为当前 Trial 启动独立 Docker 容器。</p></li>
+            <li><span>03</span><strong>模型作出判断</strong><p>读取目标和终端反馈，决定下一步行动。</p></li>
+            <li><span>04</span><strong>Agent 操作终端</strong><p>执行命令、修改文件并运行程序。</p></li>
+            <li><span>05</span><strong>外部测试评分</strong><p>Agent 结束后，由 Verifier 独立检查结果。</p></li>
+            <li><span>06</span><strong>保存实验记录</strong><p>记录 Reward、异常、Token、轨迹和哈希。</p></li>
+          </ol>
 
-        <div class="release-panel">
-          <div>
-            <span class="release-label">INTERVIEW DELIVERY</span>
-            <h2>一个入口，三种阅读深度。</h2>
-            <p>30 秒看结论，3 分钟看系统，继续下钻可核对每个字节。</p>
+          <div class="role-strip" aria-label="模型、Agent 与 Verifier 的关系">
+            <div><small>MODEL · 大脑</small><strong>决定做什么</strong><span data-field="critical_demo.model">openai/gpt-5.5</span></div>
+            <div><small>AGENT · 手脚</small><strong>决定怎么做</strong><span data-field="critical_demo.agent">Codex 0.125.0</span></div>
+            <div><small>VERIFIER · 裁判</small><strong>决定算不算完成</strong><span>外部测试 · Reward 0/1</span></div>
           </div>
-          <div class="release-actions">
-            <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/research-report.md">
-              <span>高度浓缩研究报告</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
-            </a>
-            <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction">
-              <span>源码与复现命令</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
-            </a>
-            <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/tree/main/evidence/public">
-              <span>公开证据目录</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
-            </a>
-            <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/release-runbook.md">
-              <span>最终封存计划 · Release 尚未发布</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
-            </a>
+        </div>
+      </section>
+
+      <section class="section" id="results" aria-labelledby="results-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">03 · 真实实验结果</p>
+            <h2 class="key-line" id="results-title">所有数字先说明它是什么，再说明它证明什么</h2>
+            <p>Oracle 和 Nop 是系统控制，不是模型成绩；真实 Agent Demo 证明完整调用链能工作，但不能代表 89 题总体能力。</p>
+          </header>
+
+          <div class="table-scroll" role="region" aria-label="已完成实验结果" tabindex="0">
+            <table class="results-table">
+              <caption>已完成的真实实验与结果</caption>
+              <thead>
+                <tr>
+                  <th scope="col">实验</th>
+                  <th scope="col">覆盖范围</th>
+                  <th scope="col">真实结果</th>
+                  <th scope="col">这项实验说明什么</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">核心三对照 Demo</th>
+                  <td><span data-field="critical_demo.task">regex-log</span> · 1 题</td>
+                  <td>Oracle=<span data-field="critical_demo.oracle_reward">1</span>；Nop=<span data-field="critical_demo.nop_reward">0</span>；Codex=<span data-field="critical_demo.agent_reward">1</span></td>
+                  <td>官方解法能通过、空操作不会误过、真实 Agent 能完成任务。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Oracle 完整运行</th>
+                  <td><span data-field="full_controls.final_results.oracle.terminal_trials">89</span>/89 终态</td>
+                  <td><span data-field="full_controls.final_results.oracle.reward_one">79</span> 个 Reward 1；<span data-field="full_controls.final_results.oracle.reward_zero">5</span> 个 Reward 0；<span data-field="full_controls.final_results.oracle.exceptions">5</span> 个异常</td>
+                  <td>检查官方解法、任务环境和裁判组成的系统上界。</td>
+                </tr>
+                <tr>
+                  <th scope="row">异常独立重跑</th>
+                  <td><span data-field="remediation.targeted_cases">5</span> 个首次异常</td>
+                  <td><span data-field="remediation.resolved_cases">3</span> 个环境异常恢复；<span data-field="remediation.unresolved_cases">2</span> 个 Verifier 超时再次出现</td>
+                  <td>区分临时基础设施问题和可以稳定复现的超时问题。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Nop 完整运行</th>
+                  <td><span data-field="full_controls.final_results.nop.terminal_trials">89</span>/89 终态</td>
+                  <td><span data-field="full_controls.final_results.nop.reward_one">0</span> 个 Reward 1；<span data-field="full_controls.final_results.nop.reward_zero">86</span> 个 Reward 0；<span data-field="full_controls.final_results.nop.exceptions">3</span> 个超时</td>
+                  <td>全部 89 题都没有出现“什么都不做也通过”的假阳性。</td>
+                </tr>
+                <tr>
+                  <th scope="row">大型产物任务</th>
+                  <td data-field="artifact_demo.task">train-fasttext</td>
+                  <td>Reward <span data-field="artifact_demo.oracle_reward">1</span>；生成约 <span data-format-bytes="artifact_demo.artifact_bytes">106.8 MB</span> 模型文件</td>
+                  <td>验证系统不只适用于轻量文本任务，也能处理大型产物。</td>
+                </tr>
+                <tr>
+                  <th scope="row">真实 Agent 记录</th>
+                  <td>Codex + GPT-5.5 xhigh</td>
+                  <td><span data-field="critical_demo.duration_seconds">307.768</span> 秒；123,365 输入 Token；6,145 输出 Token</td>
+                  <td>证明模型、Agent、终端和 Verifier 的完整路径真实运行。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="status-note" data-field="full_controls.status_label">Oracle 与 Nop 的 89 个任务均已达到终态并完成本地封存；它们是系统控制，不是模型排行榜成绩。</p>
+        </div>
+      </section>
+
+      <section class="section section-tint" aria-labelledby="proof-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">04 · 这些实验说明了什么</p>
+            <h2 class="key-line" id="proof-title">项目证明的是系统可信，不是模型已经拿到排行榜成绩</h2>
+          </header>
+
+          <div class="proof-list">
+            <article>
+              <span>01</span>
+              <div><h3>这套系统真的运行起来了</h3><p>官方任务被放进 Docker，Agent 真实执行终端命令，Verifier 真实运行测试，结果不是手工填写的展示数字。</p></div>
+            </article>
+            <article>
+              <span>02</span>
+              <div><h3>这套系统能区分不同失败</h3><p>任务没通过时，可以继续判断是 Agent 做错、交付物没通过测试、环境启动失败，还是 Verifier 超时。</p></div>
+            </article>
+            <article>
+              <span>03</span>
+              <div><h3>这套系统能留下可复核记录</h3><p>每次实验都会保存实际配置、任务版本、Reward、异常、测试输出和操作轨迹，页面数字可以回到对应文件。</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="evidence" aria-labelledby="evidence-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">05 · 失败与证据</p>
+            <h2 class="key-line" id="evidence-title">失败要分层记录，公开材料要能回查</h2>
+            <p>一个 0 和一个异常可能代表完全不同的问题。只展示最终分数，会把模型能力和基础设施噪声混在一起。</p>
+          </header>
+
+          <div class="table-scroll" role="region" aria-label="失败分类" tabindex="0">
+            <table>
+              <caption>失败类型及解释方式</caption>
+              <thead>
+                <tr><th scope="col">失败发生在哪一层</th><th scope="col">典型现象</th><th scope="col">应该怎样解释</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Agent 或模型</th><td>命令错误、逻辑错误、任务没有完成</td><td>模型与 Agent 的任务能力问题</td></tr>
+                <tr><th scope="row">已评分任务</th><td>Verifier 正常结束，但 Reward 为 0</td><td>交付物没有满足测试要求</td></tr>
+                <tr><th scope="row">运行环境</th><td>镜像拉取 EOF、容器启动失败</td><td>基础设施问题，不能直接算成模型不会</td></tr>
+                <tr><th scope="row">Verifier</th><td>测试超时、Reward 文件没有生成</td><td>裁判时限或资源预算问题</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="evidence-explainer">
+            <div>
+              <h3>“公开脱敏证据”是什么意思</h3>
+              <p>原始实验材料完整保留在本地；公开时删除本机路径、内部会话信息和系统提示，只保留足以证明实验发生过、结果是什么的配置、测试输出、轨迹和哈希。</p>
+            </div>
+            <ol class="evidence-chain" aria-label="证据回查路径">
+              <li>页面结论</li><li>结果摘要</li><li>Trial 结果</li><li>测试与轨迹</li><li>SHA256 清单</li>
+            </ol>
+          </div>
+
+          <div class="evidence-grid">
+            <article>
+              <p class="card-label">PRIVATE · 本地原始材料</p>
+              <h3>完整保存，用于取证</h3>
+              <ul><li>完整 Job 与 Trial</li><li>Agent 原始日志与轨迹</li><li>Verifier 输出与 Reward 文件</li><li>大型二进制产物</li></ul>
+            </article>
+            <article>
+              <p class="card-label">PUBLIC · 公开核验材料</p>
+              <h3>删除敏感信息，保留关键事实</h3>
+              <ul><li>实际配置与版本锁</li><li>结果与测试输出</li><li>脱敏后的操作轨迹</li><li>产物大小与 SHA256</li></ul>
+            </article>
+          </div>
+
+          <div class="version-table table-scroll" role="region" aria-label="复现版本锁" tabindex="0">
+            <table>
+              <caption>复现使用的上游版本</caption>
+              <thead><tr><th scope="col">对象</th><th scope="col">锁定版本</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Harbor</th><td>v<span data-field="runtime.harbor_version">0.20.0</span> · <code data-short-hash="runtime.harbor_commit">459ff6ec9941</code></td></tr>
+                <tr><th scope="row">Terminal-Bench 2.1</th><td><code data-short-hash="runtime.terminal_bench_commit">5c8eadf1f393</code></td></tr>
+                <tr><th scope="row">官方数据集</th><td><code data-field="dataset.name">terminal-bench/terminal-bench-2-1</code></td></tr>
+                <tr><th scope="row">大型产物哈希</th><td><code data-short-hash="artifact_demo.artifact_sha256">0110122f1553</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="scope" aria-labelledby="scope-title">
+        <div class="page-shell">
+          <header class="section-header">
+            <p class="section-index">06 · 实现范围</p>
+            <h2 class="key-line" id="scope-title">完整评测系统已经复刻，官方规模的模型评测尚未执行</h2>
+          </header>
+
+          <div class="scope-grid">
+            <article>
+              <p class="card-label">已经实现</p>
+              <h3>系统、控制实验与公开展示</h3>
+              <ul>
+                <li>Harbor、Docker 与官方 89 题数据集</li>
+                <li>Oracle、Nop、Codex 三对照 Demo</li>
+                <li>Oracle 与 Nop 的 89 题完整控制</li>
+                <li>首次异常的独立 remediation</li>
+                <li>大型产物、Token、成本与轨迹记录</li>
+                <li>公开证据、自动测试、GitHub 与 Pages</li>
+              </ul>
+            </article>
+            <article>
+              <p class="card-label">尚未实现</p>
+              <h3>真实模型的官方排行榜提交</h3>
+              <ul>
+                <li>真实模型的 89 题 × 5 attempts 全量实验</li>
+                <li>公开上传 Harbor Hub</li>
+                <li>官方 CI 重新计算</li>
+                <li>维护者轨迹审查</li>
+                <li>官方排行榜 PR 与最终榜单成绩</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="boundary-panel">
+            <p class="card-label">最准确的项目定位</p>
+            <p class="positioning-line key-line">完整评测系统已经复刻并验证，真实模型的官方规模评测尚未执行。</p>
+            <p>正式模型提交至少需要 89 个任务 × 每题 5 次，共 445 条模型 Trial。当前关键 Demo 证明调用链能工作，但一题通过不能代表全部 89 题的总体能力。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="page-shell closing-inner">
+          <div>
+            <p class="section-index">继续查看</p>
+            <h2 class="key-line" id="closing-title">从页面结论继续下钻到源码、报告与公开证据</h2>
+          </div>
+          <div class="closing-links">
+            <a class="button button-primary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction">查看 GitHub 仓库</a>
+            <a class="button button-secondary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/research-report.md">阅读完整报告</a>
+            <a class="button button-secondary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/tree/main/evidence/public">查看公开证据</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div>
-        <strong>Terminal-Bench 2.1 / Reproduction Record</strong>
-        <p>独立复现工程，不代表官方、未获官方背书，也不是 Harbor Hub 排行榜认证结果。</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/public-release-scope.md">声明边界</a>
-        <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/THIRD_PARTY_NOTICES.md">第三方声明</a>
-        <a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/LICENSE">Apache-2.0</a>
+    <footer class="site-footer">
+      <div class="page-shell footer-inner">
+        <p>Terminal-Bench 2.1 独立复刻 · 非官方排行榜提交</p>
+        <p><a href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/public-release-scope.md">查看声明边界</a></p>
       </div>
     </footer>
   </body>

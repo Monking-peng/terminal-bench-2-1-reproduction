@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-07-25",
+  "updated_at": "2026-07-26",
   "release_status": "pre-release",
-  "claim": "Terminal-Bench 2.1 evaluation stack, an 89-task Oracle control, and targeted remediation were reproduced locally; the Nop control stopped at 13/89, so no complete control matrix or official leaderboard score is claimed.",
+  "claim": "Terminal-Bench 2.1 的主要评测链路、Oracle/Nop 全量系统控制和关键真实 Agent Demo 已独立复刻；未声称官方模型排行榜成绩。",
   "dataset": {
     "name": "terminal-bench/terminal-bench-2-1",
     "task_count": 89,
@@ -37,8 +37,8 @@
     "artifact_sha256": "0110122f15532848b51230609b070a177ed4065b4d53bd496e592bf80cc3013f"
   },
   "full_controls": {
-    "status": "timeboxed-partial",
-    "status_label": "Oracle 89/89 已真实封存：79 个 Reward=1、5 个 Reward=0、5 个未评分异常；remediation 5/5 已终态：3 个恢复、2 个再次超时；Nop 截止时仅完成 13/89，13 个均为 Reward=0，其余 76 个未终态。推定 89/89 全为 0 只是未实测情景，不是正式分数。",
+    "status": "complete-local-controls",
+    "status_label": "Oracle 与 Nop 的 89 个任务均已达到终态并完成本地封存；它们是系统控制，不是模型排行榜成绩。",
     "oracle_expected_trials": 89,
     "nop_expected_trials": 89,
     "final_results": {
@@ -60,25 +60,21 @@
       },
       "nop": {
         "job_name": "full-nop-89-20260725-113039",
-        "terminal_trials": 13,
-        "nonterminal_trials": 76,
-        "completed_scored": 13,
+        "terminal_trials": 89,
+        "completed_scored": 86,
         "completed_unscored": 0,
-        "errored": 0,
+        "errored": 3,
         "reward_one": 0,
-        "reward_zero": 13,
+        "reward_zero": 86,
         "other_scored_rewards": 0,
-        "exceptions": 0,
-        "evidence_state": "timeboxed-observation"
+        "exceptions": 3,
+        "exception_kinds": {
+          "VerifierTimeoutError": 3
+        },
+        "report_sha256": "bb2a2105a44f12e50dba87a6a45294bd2c4ff98867d6c13450698d8e129b9778",
+        "evidence_manifest_sha256": "2de71f1f7f5c525e4cae6a47efd17e461c42f524b0e416fd6a0e0b1d6ffa9d7d",
+        "evidence_state": "locally-sealed"
       }
-    },
-    "timeboxed_projection": {
-      "observed_nop_trials": 13,
-      "unobserved_nop_trials": 76,
-      "projected_reward_zero": 89,
-      "measured": false,
-      "benchmark_score": false,
-      "statement": "若剩余 76 题延续当前 13 题的结果，Nop 将是 89/89 Reward=0；该数字是推定情景，不是实测或正式分数。"
     }
   },
   "remediation": {
