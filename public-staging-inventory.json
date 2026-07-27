@@ -458,13 +458,13 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "09f5ca59eb98617b0cb7d76705d2abb99e091a4f52c8c126a8f61d8965b68994",
-      "size_bytes": 22996
+      "sha256": "4ffc23c93c8114c765911be60bb89724984179199e04e0ac18b316978cf48bec",
+      "size_bytes": 23010
     },
     {
       "path": "site/styles.css",
-      "sha256": "31620e6bbf033b42e62fe64f2e3ecc7b24a82f0dcbbb94fa496c381a32985cdf",
-      "size_bytes": 17011
+      "sha256": "da94005f9fe2d9c296d9a6befc3bed59ec594dc2e5345cf673fcca9866b7674c",
+      "size_bytes": 17054
     },
     {
       "path": "tests/test_control_remediation.py",
@@ -614,5 +614,5 @@
   ],
   "hash_algorithm": "sha256",
   "schema_version": 1,
-  "total_size_bytes": 1139598
+  "total_size_bytes": 1139655
 }

@@ -87,6 +87,10 @@ code {
   overflow-wrap: anywhere;
 }
 
+.keep-together {
+  white-space: nowrap;
+}
+
 .page-shell {
   width: min(calc(100% - 48px), var(--page-width));
   margin-inline: auto;
