@@ -325,13 +325,14 @@ class SiteSummaryTests(unittest.TestCase):
         finally:
             VERIFY.RUNTIME_TASK_MANIFEST_CSV = original_csv_path
 
-    def test_all_three_html_binding_modes_match_fallback_text(self):
+    def test_all_four_html_binding_modes_match_fallback_text(self):
         site = {
             "release_status": "final",
             "plain": "value",
             "number": 89,
             "sha": "0123456789abcdef",
             "bytes": 106_785_163,
+            "integer": 123_365,
         }
         html = """
         <html><body>
@@ -339,11 +340,12 @@ class SiteSummaryTests(unittest.TestCase):
           <span data-field="number">89</span>
           <code data-short-hash="sha">0123456789ab</code>
           <span data-format-bytes="bytes">106.8 MB</span>
+          <span data-format-integer="integer">123,365</span>
         </body></html>
         """
         self.assertEqual(
             VERIFY.verify_site_fallbacks(site, release=True, html_text=html),
-            4,
+            5,
         )
 
     def test_html_binding_mismatch_is_rejected(self):
@@ -355,6 +357,18 @@ class SiteSummaryTests(unittest.TestCase):
         with self.assertRaisesRegex(
             VERIFY.ReleaseVerificationError,
             "site fallback mismatch",
+        ):
+            VERIFY.verify_site_fallbacks(site, release=True, html_text=html)
+
+    def test_integer_binding_rejects_non_integer_values(self):
+        site = {"release_status": "final", "value": 1.5}
+        html = (
+            '<html><body><span data-format-integer="value">'
+            "1.5</span></body></html>"
+        )
+        with self.assertRaisesRegex(
+            VERIFY.ReleaseVerificationError,
+            "data-format-integer requires an integer",
         ):
             VERIFY.verify_site_fallbacks(site, release=True, html_text=html)
 

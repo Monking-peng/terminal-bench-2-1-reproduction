@@ -1,4 +1,5 @@
 const DATA_PATH = "./data/summary.json";
+const NUMBER_FORMATTER = new Intl.NumberFormat("en-US");
 
 function getPath(object, path) {
   return path.split(".").reduce((value, key) => value?.[key], object);
@@ -14,6 +15,10 @@ function formatBytes(bytes) {
     unit += 1;
   }
   return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
+}
+
+function formatInteger(value) {
+  return Number.isSafeInteger(value) ? NUMBER_FORMATTER.format(value) : "";
 }
 
 function bindSummary(data) {
@@ -32,6 +37,11 @@ function bindSummary(data) {
   document.querySelectorAll("[data-format-bytes]").forEach((element) => {
     const value = getPath(data, element.dataset.formatBytes);
     element.textContent = formatBytes(value);
+  });
+
+  document.querySelectorAll("[data-format-integer]").forEach((element) => {
+    const value = getPath(data, element.dataset.formatInteger);
+    element.textContent = formatInteger(value);
   });
 }
 

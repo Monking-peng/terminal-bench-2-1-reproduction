@@ -8,7 +8,7 @@
 
 **Terminal-Bench 2.1 测的不是“模型会不会写答案”，而是“模型、Agent 和运行环境能不能一起把事做完”。** [Terminal-Bench 2.0 论文](https://arxiv.org/abs/2601.11868)定义了评测方法和 89 个真实终端任务；2.1 是后续维护版本，[发布说明](https://www.tbench.ai/news/terminal-bench-2-1)重点处理外部依赖漂移、资源错配和题目/测试不一致。模型只是“大脑”，Agent 控制器、Shell、文件系统、依赖安装、容器和 Verifier 才是“手脚”。任何一层出错，表面上都可能只是一个 0。
 
-**这次复刻已经跑通真实闭环，并完成 89 题 Oracle 和 Nop 系统体检，但没有把它包装成官方模型榜单复现。** 官方 `regex-log` 上，Oracle=1、Nop=0、Codex 0.125.0 + GPT-5.5 xhigh=1；真实 Agent Trial 用时 307.768 秒，记录 123,365 input（其中 104,064 cached）和 6,145 output tokens，按价格快照估算约 0.333 美元，并非账单金额。另一个重任务 `train-fasttext` 的 Oracle 也通过，并固化出 106,785,163 bytes 的模型文件；公开仓库只保留结果、大小和 SHA256，不分发模型或 Yelp 运行数据。
+**这次复刻已经跑通真实闭环，并完成 89 题 Oracle 和 Nop 系统体检，但没有把它包装成官方模型榜单复现。** 官方 `regex-log` 上，Oracle=1、Nop=0、Codex 0.125.0 + GPT-5.5 xhigh=1；真实 Agent Trial 用时 307.768 秒，记录 123,365 input（其中 104,064 cached）和 6,145 output tokens，按价格快照估算约 0.333 美元，并非账单金额。另一个重任务 `train-fasttext` 的首轮 Oracle Trial 用时 403.103 秒并通过；为了固化最终产物，我又独立补跑一条 241.438 秒的 Oracle Trial，保存了 106,785,163 bytes 的模型文件。公开仓库只保留结果、大小和 SHA256，不分发模型或 Yelp 运行数据。
 
 ## 系统怎么工作
 
@@ -31,11 +31,11 @@
 | Oracle | `regex-log` | Reward 1 | 119.504 秒 | [结果文件哈希 + reward](../evidence/public/demo/system-control-artifact-attestation.json) |
 | Nop | `regex-log` | Reward 0 | 123.672 秒 | [结果文件哈希 + reward](../evidence/public/demo/system-control-artifact-attestation.json) |
 | Codex + GPT-5.5 xhigh | `regex-log` | Reward 1 | 307.768 秒 | [result + Verifier + 8 步公开轨迹](../evidence/public/demo/codex-regex-log/manifest.json) |
-| Oracle | `train-fasttext` | Reward 1 | 241.438 秒 | [106,785,163 bytes 产物哈希](../evidence/public/demo/system-control-artifact-attestation.json) |
+| Oracle（artifact 固化补跑） | `train-fasttext` | Reward 1 | 241.438 秒 | [106,785,163 bytes 产物哈希](../evidence/public/demo/system-control-artifact-attestation.json) |
 
 ## FINAL_BASELINE
 
-**Oracle 初跑已覆盖全部 89 题；最重要的结论不是“79 分”，而是本机评测链路仍能把任务失败、裁判超时和镜像网络故障分开。** 初跑 89/89 均达到终态：79 个 Reward 1、5 个 Reward 0、5 个异常，13 次重试；总 Trial 时长 28,710.267 秒。若只按官方“异常计 0”的直观口径展示，是 79/89=88.76%，但 Oracle 是系统健康检查，不是模型 benchmark score。
+**Oracle 初跑已覆盖全部 89 题；最重要的结论不是一个百分比分数，而是本机评测链路能够把已评分失败、裁判超时和镜像网络故障分开。** 初跑 89/89 均达到终态：79 个 Reward 1、5 个 Reward 0、5 个异常，13 次重试；总 Trial 时长 28,710.267 秒。Oracle 是系统健康检查，本项目不把它换算成模型 benchmark score。
 
 | 运行 | 终态覆盖 | Reward 1 | Reward 0 | 异常 | 性质 |
 |---|---:|---:|---:|---:|---|
@@ -43,7 +43,7 @@
 | 异常定向重跑 | 5/5 | 3 | 0 | 2 | 真实、已封存；不替换初跑 |
 | Nop 全量负对照 | 89/89 | 0 | 86 | 3 | 真实运行已结束；异常保持未评分 |
 
-**Oracle、remediation 和 Nop 都已有本地不可变证据清单，页面只展示能被这些证据核对的事实。** Oracle 严格报告 SHA256 为 `fd4c2e991f5adc6f24e6356f093e99950773f5e69553286f6e550c83a156c835`，799 文件证据清单 SHA256 为 `0e21c9e2fe1f66fe0dcc74f0e7f3c35059b2fbe5d35a80740e42cea6a23e4037`；remediation 严格报告 SHA256 为 `199a9d762b391b21ad168f1772f616331257da3ed0bc3d1f81d66bcbbb93d420`，50 文件证据清单 SHA256 为 `0184c7abe4dbfc0abd770bb7785e15a787c47d98fb12f5b94fd566d965394454`；Nop 严格报告 SHA256 为 `bb2a2105a44f12e50dba87a6a45294bd2c4ff98867d6c13450698d8e129b9778`，717 文件证据清单 SHA256 为 `2de71f1f7f5c525e4cae6a47efd17e461c42f524b0e416fd6a0e0b1d6ffa9d7d`。Nop 严格报告的 `status=incomplete` 不是说 Job 没跑完，而是如实保留了 3 个没有 Reward 的超时异常。
+**Oracle、remediation 和 Nop 都已完成本地封存并生成 SHA256 清单，页面只展示能被这些证据核对的事实。** Oracle 严格报告 SHA256 为 `fd4c2e991f5adc6f24e6356f093e99950773f5e69553286f6e550c83a156c835`，799 文件证据清单 SHA256 为 `0e21c9e2fe1f66fe0dcc74f0e7f3c35059b2fbe5d35a80740e42cea6a23e4037`；remediation 严格报告 SHA256 为 `199a9d762b391b21ad168f1772f616331257da3ed0bc3d1f81d66bcbbb93d420`，50 文件证据清单 SHA256 为 `0184c7abe4dbfc0abd770bb7785e15a787c47d98fb12f5b94fd566d965394454`；Nop 严格报告 SHA256 为 `bb2a2105a44f12e50dba87a6a45294bd2c4ff98867d6c13450698d8e129b9778`，717 文件证据清单 SHA256 为 `2de71f1f7f5c525e4cae6a47efd17e461c42f524b0e416fd6a0e0b1d6ffa9d7d`。SHA256 不能阻止文件被修改，但能发现内容变化。Nop 严格报告的 `status=incomplete` 不是说 Job 没跑完，而是如实保留了 3 个没有 Reward 的超时异常。
 
 **修复性重跑证明三次 Docker Hub `EOF` 是可恢复的基础设施故障，两次 PyTorch Verifier 900 秒超时则稳定复现。** 初跑中的 `break-filter-js-from-html`、`reshard-c4-data`、`make-mips-interpreter` 在零重试重跑中全部得到 Reward 1；`torch-tensor-parallelism`、`torch-pipeline-parallelism` 仍超时。另有 5 个完成但 Reward 0 的 Oracle 任务，原始结果全部保留，未用重跑改写。
 

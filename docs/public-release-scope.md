@@ -6,6 +6,9 @@ This project reproduces the public Terminal-Bench 2.1 evaluation stack and its
 critical end-to-end execution loop. It is an independent local reproduction,
 not an official leaderboard submission or certification.
 
+The current public state is a reviewed pre-release. No GitHub Release or final
+release tag has been published yet.
+
 A result may be called a benchmark score only when it uses the locked official
 dataset, the declared system configuration, all 89 tasks, and at least five
 trials per task. Oracle and Nop runs are health controls, not model scores.
@@ -30,23 +33,23 @@ binary artifacts.
 
 Large evidence archives are GitHub Release assets rather than Git objects.
 
-## Final release asset contract
+## Planned final release asset contract
 
-The final GitHub Release contains three independent, immutable evidence
-archives under the same version:
+A future final GitHub Release is designed to contain three independent,
+content-addressed evidence archives under the same version:
 
-1. `tb21-public-evidence-<label>.zip` contains the reviewed, redacted public
+1. `tb21-public-evidence-<label>.zip` will contain the reviewed, redacted public
    demo evidence that supports the claims shown on GitHub Pages.
-2. `tb21-full-control-results-<label>.zip` contains the sealed full Oracle and
+2. `tb21-full-control-results-<label>.zip` will contain the sealed full Oracle and
    Nop control results and their reports. These are system health controls, not
    model scores.
-3. `tb21-control-remediation-<label>.zip` contains only the isolated,
+3. `tb21-control-remediation-<label>.zip` will contain only the isolated,
    targeted remediation evidence for anomalies preserved in the first-run
    control results.
 
-Each archive is independently downloadable and verifiable. The accompanying
-`release-manifest.json` and `SHA256SUMS` record its exact filename and SHA-256
-digest.
+When published, each archive will be independently downloadable and
+verifiable. The accompanying `release-manifest.json` and `SHA256SUMS` will
+record its exact filename and SHA-256 digest.
 
 The final README, research report, site JSON, and no-JavaScript HTML fallbacks
 are generated from the sealed control summary and remediation attestation in

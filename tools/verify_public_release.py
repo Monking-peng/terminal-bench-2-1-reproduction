@@ -150,6 +150,7 @@ class SummaryBindingParser(HTMLParser):
         "data-field",
         "data-short-hash",
         "data-format-bytes",
+        "data-format-integer",
     )
     VOID_ELEMENTS = frozenset(
         {
@@ -553,6 +554,16 @@ def format_bytes_fallback(value: Any) -> str:
     return f"{amount:.{decimals}f} {units[unit]}"
 
 
+def format_integer_fallback(value: Any) -> str:
+    """Mirror site/app.js formatInteger for an audited no-JavaScript fallback."""
+
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ReleaseVerificationError(
+            f"data-format-integer requires an integer, got {value!r}"
+        )
+    return f"{value:,}"
+
+
 def expected_fallback_text(attribute: str, value: Any) -> str:
     if value is None:
         raise ReleaseVerificationError(
@@ -568,6 +579,8 @@ def expected_fallback_text(attribute: str, value: Any) -> str:
         return value[:12]
     if attribute == "data-format-bytes":
         return format_bytes_fallback(value)
+    if attribute == "data-format-integer":
+        return format_integer_fallback(value)
     raise ReleaseVerificationError(f"unsupported site binding: {attribute}")
 
 

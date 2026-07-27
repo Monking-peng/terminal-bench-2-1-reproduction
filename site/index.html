@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Terminal-Bench 2.1 独立复刻：复现官方任务、容器、Agent、Verifier 与证据保存组成的完整评测系统。">
+    <meta name="description" content="Terminal-Bench 2.1 独立复刻：复现官方任务、隔离容器、Agent、Verifier 与证据保存组成的主要评测链路。">
     <meta name="theme-color" content="#edf4fb">
     <meta property="og:title" content="Terminal-Bench 2.1 深度复刻">
-    <meta property="og:description" content="复刻排行榜背后的完整 Agent 评测系统。">
+    <meta property="og:description" content="复刻排行榜背后的核心 Agent 评测链路。">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://monking-peng.github.io/terminal-bench-2-1-reproduction/">
+    <link rel="canonical" href="https://monking-peng.github.io/terminal-bench-2-1-reproduction/">
     <title>Terminal-Bench 2.1 深度复刻</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20260727-2">
+    <script src="./app.js?v=20260727-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -39,39 +42,39 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="page-shell hero-inner">
           <p class="eyebrow">TERMINAL-BENCH 2.1 · INDEPENDENT REPRODUCTION</p>
-          <h1 class="key-line" id="hero-title">复刻排行榜背后的完整评测系统</h1>
+          <h1 class="key-line" id="hero-title">复刻排行榜背后的核心评测链路</h1>
           <p class="hero-summary">
-            出于时间与成本考虑，我没有让真实模型执行官方规模的 89×5 次全面测评，也没有生成排行榜成绩。
-            这个项目重点复现任务如何运行、结果如何评分、失败如何归因，以及证据如何保存。
+            这个项目复现了 Terminal-Bench 2.1 从任务加载、容器隔离、Agent 操作终端，到 Verifier 评分和证据保存的主要链路，并真实完成 Oracle、Nop 的 89 题系统控制与关键 Agent Demo。
+            真实模型的 89×5 官方规模测评尚未执行，因此没有生成排行榜成绩。
           </p>
           <p class="hero-explanation">
             这不是让模型回答一道题后展示一个结果，而是把模型放进真实终端，让 Agent 安装依赖、查看文件、修改程序和运行命令，最后再由独立测试判断任务是否真正完成。
           </p>
-          <div class="hero-actions" aria-label="项目入口">
+          <nav class="hero-actions" aria-label="项目入口">
             <a class="button button-primary" href="#results">查看真实实验结果</a>
             <a class="button button-secondary" href="https://github.com/Monking-peng/terminal-bench-2-1-reproduction/blob/main/docs/research-report.md">阅读研究报告</a>
-          </div>
+          </nav>
 
           <dl class="hero-stats" aria-label="项目关键数字">
             <div>
               <dt>官方任务</dt>
-              <dd data-field="dataset.task_count">89</dd>
-              <small>逐题锁定版本与摘要</small>
+              <dd class="stat-value" data-field="dataset.task_count">89</dd>
+              <dd class="stat-note">逐题锁定版本与摘要</dd>
             </div>
             <div>
               <dt>核心三对照</dt>
-              <dd><span data-field="critical_demo.oracle_reward">1</span> / <span data-field="critical_demo.nop_reward">0</span> / <span data-field="critical_demo.agent_reward">1</span></dd>
-              <small>Oracle / Nop / Codex</small>
+              <dd class="stat-value"><span data-field="critical_demo.oracle_reward">1</span> / <span data-field="critical_demo.nop_reward">0</span> / <span data-field="critical_demo.agent_reward">1</span></dd>
+              <dd class="stat-note">Oracle / Nop / Codex</dd>
             </div>
             <div>
               <dt>Oracle 全量</dt>
-              <dd><span data-field="full_controls.final_results.oracle.reward_one">79</span> / <span data-field="full_controls.final_results.oracle.reward_zero">5</span> / <span data-field="full_controls.final_results.oracle.exceptions">5</span></dd>
-              <small>Reward 1 / Reward 0 / 异常</small>
+              <dd class="stat-value"><span data-field="full_controls.final_results.oracle.reward_one">79</span> / <span data-field="full_controls.final_results.oracle.reward_zero">5</span> / <span data-field="full_controls.final_results.oracle.exceptions">5</span></dd>
+              <dd class="stat-note">Reward 1 / Reward 0 / 异常</dd>
             </div>
             <div>
               <dt>Nop 全量</dt>
-              <dd><span data-field="full_controls.final_results.nop.reward_one">0</span> / <span data-field="full_controls.final_results.nop.reward_zero">86</span> / <span data-field="full_controls.final_results.nop.exceptions">3</span></dd>
-              <small>Reward 1 / Reward 0 / 异常</small>
+              <dd class="stat-value"><span data-field="full_controls.final_results.nop.reward_one">0</span> / <span data-field="full_controls.final_results.nop.reward_zero">86</span> / <span data-field="full_controls.final_results.nop.exceptions">3</span></dd>
+              <dd class="stat-note">Reward 1 / Reward 0 / 异常</dd>
             </div>
           </dl>
         </div>
@@ -81,13 +84,14 @@
         <div class="page-shell">
           <header class="section-header">
             <p class="section-index">01 · 项目整体介绍</p>
-            <h2 class="key-line" id="overview-title">这是一个完整的 Agent 评测系统复刻项目</h2>
+            <h2 class="key-line" id="overview-title">这是一个面向真实终端任务的 Agent 评测系统复刻</h2>
             <p>
               Terminal-Bench 2.1 包含 89 个终端任务，覆盖编译、调试、数据处理、模型训练、安全修复和系统配置等场景。每个任务都不是问答题，而是一项需要在计算机环境中真正完成的工作。
             </p>
           </header>
 
-          <div class="table-scroll" role="region" aria-label="评测系统组成部分" tabindex="0">
+          <p class="table-hint" id="overview-table-hint">左右滑动查看完整表格 <span aria-hidden="true">→</span></p>
+          <div class="table-scroll" role="region" aria-label="评测系统组成部分" aria-describedby="overview-table-hint" tabindex="0">
             <table>
               <caption>评测系统组成部分及职责</caption>
               <thead>
@@ -128,11 +132,11 @@
             <li><span>06</span><strong>保存实验记录</strong><p>记录 Reward、异常、Token、轨迹和哈希。</p></li>
           </ol>
 
-          <div class="role-strip" aria-label="模型、Agent 与 Verifier 的关系">
-            <div><small>MODEL · 大脑</small><strong>决定做什么</strong><span data-field="critical_demo.model">openai/gpt-5.5</span></div>
-            <div><small>AGENT · 手脚</small><strong>决定怎么做</strong><span data-field="critical_demo.agent">Codex 0.125.0</span></div>
-            <div><small>VERIFIER · 裁判</small><strong>决定算不算完成</strong><span>外部测试 · Reward 0/1</span></div>
-          </div>
+          <ul class="role-strip" aria-label="模型、Agent 与 Verifier 的关系">
+            <li><small>MODEL · 大脑</small><strong>理解任务并选择下一步</strong><span data-field="critical_demo.model">openai/gpt-5.5</span></li>
+            <li><small>AGENT · 手脚</small><strong>把判断变成终端操作</strong><span data-field="critical_demo.agent">Codex 0.125.0</span></li>
+            <li><small>VERIFIER · 裁判</small><strong>独立检查最终结果</strong><span>外部测试 · Reward 0/1</span></li>
+          </ul>
         </div>
       </section>
 
@@ -144,7 +148,8 @@
             <p>Oracle 和 Nop 是系统控制，不是模型成绩；真实 Agent Demo 证明完整调用链能工作，但不能代表 89 题总体能力。</p>
           </header>
 
-          <div class="table-scroll" role="region" aria-label="已完成实验结果" tabindex="0">
+          <p class="table-hint" id="results-table-hint">左右滑动查看完整表格 <span aria-hidden="true">→</span></p>
+          <div class="table-scroll" role="region" aria-label="已完成实验结果" aria-describedby="results-table-hint" tabindex="0">
             <table class="results-table">
               <caption>已完成的真实实验与结果</caption>
               <thead>
@@ -178,7 +183,7 @@
                   <th scope="row">Nop 完整运行</th>
                   <td><span data-field="full_controls.final_results.nop.terminal_trials">89</span>/89 终态</td>
                   <td><span data-field="full_controls.final_results.nop.reward_one">0</span> 个 Reward 1；<span data-field="full_controls.final_results.nop.reward_zero">86</span> 个 Reward 0；<span data-field="full_controls.final_results.nop.exceptions">3</span> 个超时</td>
-                  <td>全部 89 题都没有出现“什么都不做也通过”的假阳性。</td>
+                  <td>86 个已评分任务均未出现“什么都不做也通过”的假阳性；另有 3 个任务因 Verifier 超时而保持未评分。</td>
                 </tr>
                 <tr>
                   <th scope="row">大型产物任务</th>
@@ -189,7 +194,7 @@
                 <tr>
                   <th scope="row">真实 Agent 记录</th>
                   <td>Codex + GPT-5.5 xhigh</td>
-                  <td><span data-field="critical_demo.duration_seconds">307.768</span> 秒；123,365 输入 Token；6,145 输出 Token</td>
+                  <td><span data-field="critical_demo.duration_seconds">307.768</span> 秒；<span data-format-integer="critical_demo.input_tokens">123,365</span> 输入 Token；<span data-format-integer="critical_demo.output_tokens">6,145</span> 输出 Token</td>
                   <td>证明模型、Agent、终端和 Verifier 的完整路径真实运行。</td>
                 </tr>
               </tbody>
@@ -204,13 +209,13 @@
         <div class="page-shell">
           <header class="section-header">
             <p class="section-index">04 · 这些实验说明了什么</p>
-            <h2 class="key-line" id="proof-title">项目证明的是系统可信，不是模型已经拿到排行榜成绩</h2>
+            <h2 class="key-line" id="proof-title">这些实验验证了系统能运行、能定位失败、能回查记录</h2>
           </header>
 
           <div class="proof-list">
             <article>
               <span>01</span>
-              <div><h3>这套系统真的运行起来了</h3><p>官方任务被放进 Docker，Agent 真实执行终端命令，Verifier 真实运行测试，结果不是手工填写的展示数字。</p></div>
+              <div><h3>这套系统真的运行起来了</h3><p>官方任务被放进 Docker，Agent 真实执行终端命令，Verifier 真实运行测试；实验结果来自 Job 与 Trial 记录，并可沿公开证据回查。</p></div>
             </article>
             <article>
               <span>02</span>
@@ -232,7 +237,8 @@
             <p>一个 0 和一个异常可能代表完全不同的问题。只展示最终分数，会把模型能力和基础设施噪声混在一起。</p>
           </header>
 
-          <div class="table-scroll" role="region" aria-label="失败分类" tabindex="0">
+          <p class="table-hint" id="failure-table-hint">左右滑动查看完整表格 <span aria-hidden="true">→</span></p>
+          <div class="table-scroll" role="region" aria-label="失败分类" aria-describedby="failure-table-hint" tabindex="0">
             <table>
               <caption>失败类型及解释方式</caption>
               <thead>
@@ -250,7 +256,7 @@
           <div class="evidence-explainer">
             <div>
               <h3>“公开脱敏证据”是什么意思</h3>
-              <p>原始实验材料完整保留在本地；公开时删除本机路径、内部会话信息和系统提示，只保留足以证明实验发生过、结果是什么的配置、测试输出、轨迹和哈希。</p>
+              <p>原始实验材料完整保留在本地；公开时删除本机路径、内部会话信息和系统提示，只保留可回查实验过程与结果的配置、测试输出和轨迹。公开文件附带 SHA256：它不能阻止修改，但可以发现文件内容是否发生变化。</p>
             </div>
             <ol class="evidence-chain" aria-label="证据回查路径">
               <li>页面结论</li><li>结果摘要</li><li>Trial 结果</li><li>测试与轨迹</li><li>SHA256 清单</li>
@@ -260,7 +266,7 @@
           <div class="evidence-grid">
             <article>
               <p class="card-label">PRIVATE · 本地原始材料</p>
-              <h3>完整保存，用于取证</h3>
+              <h3>完整保存，用于复核</h3>
               <ul><li>完整 Job 与 Trial</li><li>Agent 原始日志与轨迹</li><li>Verifier 输出与 Reward 文件</li><li>大型二进制产物</li></ul>
             </article>
             <article>
@@ -270,7 +276,8 @@
             </article>
           </div>
 
-          <div class="version-table table-scroll" role="region" aria-label="复现版本锁" tabindex="0">
+          <p class="table-hint" id="version-table-hint">左右滑动查看完整表格 <span aria-hidden="true">→</span></p>
+          <div class="version-table table-scroll" role="region" aria-label="复现版本锁" aria-describedby="version-table-hint" tabindex="0">
             <table>
               <caption>复现使用的上游版本</caption>
               <thead><tr><th scope="col">对象</th><th scope="col">锁定版本</th></tr></thead>
@@ -289,13 +296,13 @@
         <div class="page-shell">
           <header class="section-header">
             <p class="section-index">06 · 实现范围</p>
-            <h2 class="key-line" id="scope-title">完整评测系统已经复刻，官方规模的模型评测尚未执行</h2>
+            <h2 class="key-line" id="scope-title">完整 Trial 闭环与主要评测链路已验证，官方规模模型评测尚未执行</h2>
           </header>
 
           <div class="scope-grid">
             <article>
               <p class="card-label">已经实现</p>
-              <h3>系统、控制实验与公开展示</h3>
+              <h3>评测主链路、控制实验与公开展示</h3>
               <ul>
                 <li>Harbor、Docker 与官方 89 题数据集</li>
                 <li>Oracle、Nop、Codex 三对照 Demo</li>
@@ -320,7 +327,7 @@
 
           <div class="boundary-panel">
             <p class="card-label">最准确的项目定位</p>
-            <p class="positioning-line key-line">完整评测系统已经复刻并验证，真实模型的官方规模评测尚未执行。</p>
+            <p class="positioning-line key-line">完整 Trial 闭环与主要评测链路已经复刻并验证，真实模型的官方规模评测尚未执行。</p>
             <p>正式模型提交至少需要 89 个任务 × 每题 5 次，共 445 条模型 Trial。当前关键 Demo 证明调用链能工作，但一题通过不能代表全部 89 题的总体能力。</p>
           </div>
         </div>

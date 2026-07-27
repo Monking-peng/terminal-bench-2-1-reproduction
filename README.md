@@ -1,4 +1,4 @@
-# Terminal-Bench 2.1 全栈复现工程
+# Terminal-Bench 2.1 评测系统复现工程
 
 这是一个**锁版本、可审计、可重复运行**的 Terminal-Bench 2.1 复现工程。当前已经在本地真实跑通最关键的核心闭环：
 
@@ -20,7 +20,7 @@ benchmark score：
 
 | 批次 | 真实覆盖 | 客观结果 | 证据状态 |
 |---|---:|---|---|
-| Oracle 首轮控制 | **89/89 终态** | Reward=1：79；Reward=0：5；未评分异常：5 | 已本地不可覆盖封存 |
+| Oracle 首轮控制 | **89/89 终态** | Reward=1：79；Reward=0：5；未评分异常：5 | 已本地封存并生成 SHA256 清单 |
 | Oracle 定向 remediation | **5/5 终态** | 3 个异常恢复为 Reward=1；2 个 Verifier timeout 再次超时 | 独立封存，不替换首轮结果 |
 | Nop 全量负对照 | **89/89 终态** | Reward=1：0；Reward=0：86；未评分异常：3 | 真实运行已结束；严格报告保持 `incomplete` |
 
@@ -104,7 +104,7 @@ declared/observed 均为 89，官方 ref 无缺失；[`manifests/registry-resolu
 | Oracle 异常 remediation | ✅ 已完成并独立封存 | 精确重跑 5 个首轮异常；3 个恢复，2 个 Verifier timeout 仍未解决 |
 | 89 题 Nop 负对照 | ✅ 真实运行已结束 | 89/89 终态；Reward=1/0 为 0/86；另有 3 个未评分 Verifier 超时；retries=0 |
 | 正式 Agent 全量实验 | ⏳ 未完成 | 尚未执行官方规模的 89 题 × 5 attempts |
-| 全 Agent / 全环境后端 extras | ✅ 依赖与接线已完成 | 29 个锁定发行包、28 个公开 import、22 个公开环境 factory、23 个环境 CLI config、2 个 Agent factory 均验证；SkyPilot 私有 EA API 除外 |
+| 公开后端的依赖与接线检查 | ✅ 接口级验证已完成 | 29 个锁定发行包、28 个公开 import、22 个公开环境 factory、23 个环境 CLI config、2 个 Agent factory 均验证；未创建需要私有账号的真实云资源，SkyPilot 私有 EA API 除外 |
 | 官方与本地全量配置 | ✅ 已完成 | 官方 Daytona/64 并发原始配置，以及 Oracle/Nop 89 题、Codex 89×5、五个 Agent/模型系统 89×5 本地 Docker 配置 |
 | 排行榜统计与失败分类 | ✅ 严格引擎完成 / ⏳ 数据未齐 | 按完整配置指纹分组，核验逐题 digest、运行时 checksum、Harbor commit、reward.txt 与异常；当前诚实输出 `incomplete` |
 | Frontier Finance | ⏳ 未在本工程完成 | 本仓库当前只承载 Terminal-Bench 2.1 |

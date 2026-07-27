@@ -49,7 +49,7 @@ BOUND_ELEMENT = re.compile(
     r"(?P<open>"
     r"<(?P<tag>[A-Za-z][A-Za-z0-9:_-]*)\b"
     r"(?P<before>[^>]*?)"
-    r"\b(?P<attribute>data-field|data-short-hash|data-format-bytes)"
+    r"\b(?P<attribute>data-field|data-short-hash|data-format-bytes|data-format-integer)"
     r"\s*=\s*(?P<quote>[\"'])"
     r"(?P<path>[^\"']+)"
     r"(?P=quote)"
